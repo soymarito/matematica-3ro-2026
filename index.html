@@ -450,6 +450,47 @@
     .container { padding: 10px 10px 36px; }
     .card { padding: 13px 12px; }
   }
+
+  /* ===== DESDE CERO + MEMOTEST + ORALIDAD ===== */
+  .cero-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 14px; }
+  .cero-box { background: rgba(15, 23, 42, 0.72); border: 1px solid rgba(148, 163, 184, 0.25); border-radius: 14px; padding: 14px; }
+  .cero-box h3 { margin: 0 0 6px; font-size: 1.04rem; color: #7dd3fc; }
+  .frac-bar { display: flex; gap: 3px; height: 28px; margin: 10px 0; border-radius: 8px; overflow: hidden; border: 1px solid rgba(148,163,184,0.35); background: rgba(255,255,255,0.05); }
+  .frac-seg { flex: 1; background: rgba(148,163,184,0.16); transition: background 0.2s; }
+  .frac-seg.on { background: linear-gradient(135deg, #38bdf8, #34d399); }
+  .term-expr { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 6px; padding: 12px; background: rgba(2,6,23,0.55); border-radius: 10px; font-size: 1.18rem; font-weight: 800; margin: 8px 0; }
+  .term-op { border: 1.5px solid #fbbf24; background: rgba(251,191,36,0.14); color: #fde68a; border-radius: 8px; padding: 3px 10px; font-size: 1.15rem; font-weight: 800; cursor: pointer; }
+  .term-op.ok { background: rgba(52,211,153,0.28); border-color: #34d399; color: #a7f3d0; }
+  .term-op.bad { background: rgba(248,113,113,0.25); border-color: #f87171; color: #fecaca; }
+  .memo-toolbar, .memo-mode-row { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-bottom: 10px; }
+  .memo-stats { margin-left: auto; font-size: 0.85rem; font-weight: 700; color: #cbd5e1; }
+  .memo-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; }
+  @media (max-width: 680px) { .memo-grid { grid-template-columns: repeat(3, 1fr); } }
+  .memo-card { min-height: 78px; border: 1.5px solid rgba(148,163,184,0.35); border-radius: 12px; background: #1e293b; color: #f8fafc; font-weight: 700; font-size: 0.82rem; padding: 8px; cursor: pointer; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; }
+  .memo-card.flipped { background: #0f172a; border-color: #38bdf8; color: #e0f2fe; }
+  .memo-card.matched { background: rgba(16,185,129,0.22); border-color: #34d399; color: #a7f3d0; cursor: default; }
+  .memo-card.wrong { background: rgba(239,68,68,0.25); border-color: #f87171; color: #fecaca; }
+  .memo-tag { font-size: 0.66rem; text-transform: uppercase; padding: 2px 6px; border-radius: 999px; margin-bottom: 4px; font-weight: 800; background: rgba(56,189,248,0.2); color: #7dd3fc; }
+  .match-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+  .match-col { display: flex; flex-direction: column; gap: 8px; }
+  .match-item { border: 1.5px solid rgba(148,163,184,0.35); border-radius: 10px; background: #1e293b; color: #f8fafc; padding: 9px 11px; font-weight: 700; font-size: 0.84rem; text-align: left; cursor: pointer; min-height: 42px; }
+  .match-item.selected { border-color: #38bdf8; background: rgba(56,189,248,0.2); }
+  .match-item.matched { background: rgba(16,185,129,0.22); border-color: #34d399; color: #a7f3d0; }
+  .match-item.wrong { background: rgba(239,68,68,0.25); border-color: #f87171; color: #fecaca; }
+  .oral-q-card { background: rgba(15,23,42,0.72); border: 1px solid rgba(148,163,184,0.25); border-radius: 14px; padding: 14px; margin-bottom: 12px; }
+  .oral-btn-row { display: flex; flex-wrap: wrap; gap: 8px; margin: 10px 0; }
+  .mic-btn { background: #0f766e; color: #fff; border: none; border-radius: 10px; padding: 8px 14px; font-weight: 700; font-size: 0.85rem; cursor: pointer; min-height: 38px; }
+  .mic-btn.recording { background: #dc2626; }
+  .interim-bar { font-size: 0.84rem; font-weight: 700; color: #5eead4; background: rgba(15,118,110,0.22); border: 1px solid rgba(94,234,212,0.4); border-radius: 8px; padding: 6px 10px; margin-bottom: 8px; }
+  .oral-textarea { width: 100%; min-height: 86px; border: 1.5px solid rgba(148,163,184,0.35); border-radius: 10px; padding: 10px; background: rgba(2,6,23,0.65); color: #f8fafc; font-family: inherit; font-size: 0.92rem; line-height: 1.45; resize: vertical; }
+  .live-preview-line { margin-top: 6px; padding: 7px 10px; border-radius: 8px; border: 1.5px dashed #38bdf8; background: rgba(56,189,248,0.12); color: #bae6fd; font-size: 0.86rem; font-weight: 600; }
+  .audio-player-box { margin-top: 8px; padding: 8px 10px; background: rgba(2,6,23,0.45); border: 1px solid rgba(148,163,184,0.25); border-radius: 10px; display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+  .eval-result-box { margin-top: 10px; padding: 10px; border-radius: 10px; background: rgba(2,6,23,0.45); border: 1px solid rgba(148,163,184,0.25); }
+  .kw-pills { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 6px; }
+  .kw-pill { font-size: 0.78rem; font-weight: 700; padding: 3px 9px; border-radius: 999px; }
+  .kw-pill.hit { background: rgba(16,185,129,0.22); color: #a7f3d0; border: 1px solid #34d399; }
+  .kw-pill.miss { background: rgba(239,68,68,0.22); color: #fecaca; border: 1px solid #f87171; }
+  .model-ans-box { margin-top: 10px; padding: 10px; border-radius: 10px; background: rgba(56,189,248,0.12); border: 1px solid rgba(56,189,248,0.35); font-size: 0.89rem; color: #e0f2fe; }
 </style>
 </head>
 <body>
@@ -458,9 +499,9 @@
   <header class="hero">
     <div class="hero-top">
       <div>
-        <div class="hero-badge">🎯 URGENTE MAÑANA 26/11 y 27/11 · Compensación 2° Cuatrimestre (3° 3°)</div>
+        <div class="hero-badge">🎯 Mesa Diciembre 2026 · Matemática 3° Año (Desde Cero al Examen)</div>
         <h1>Matemática 3° Año · Estudio Guiado Paso a Paso</h1>
-        <p class="hero-sub">Basado 100% en tu carpeta ordenada, los 5 Trabajos Prácticos evaluados y el Comunicado Oficial del profe.</p>
+        <p class="hero-sub">Empezá por los ejercicios básicos de 1 solo paso y después pasá a las cuentas de carpeta y TPs.</p>
       </div>
       <div class="kpi-row">
         <div class="kpi">
@@ -482,25 +523,72 @@
   <nav class="controls-bar" aria-label="Selector de instancia y pestañas">
     <div class="mode-row">
       <div class="mode-btns">
-        <button class="mode-btn active" id="mode-comp2c" onclick="setInstanceMode('comp2c')">🎯 Compensación 26–27/11 ★ (3 Temas)</button>
+        <button class="mode-btn active" id="mode-comp2c" onclick="setInstanceMode('comp2c')">🎯 2° Cuatrimestre ★ (3 Temas)</button>
         <button class="mode-btn" id="mode-dic" onclick="setInstanceMode('dic')">📘 Extra Diciembre (Estadística + Not. Cient.)</button>
         <button class="mode-btn" id="mode-todo" onclick="setInstanceMode('todo')">📚 Todo (Diciembre · 5 Temas)</button>
-        <button class="mode-btn" onclick="openTab('teoria'); document.getElementById('printHubCard').scrollIntoView({behavior:'smooth'});" style="border-color: rgba(52,211,153,.5); color:#a7f3d0;">🖨️ Guías A4 para Imprimir</button>
+        <button class="mode-btn" onclick="printWorksheet('nivel0')" style="border-color: rgba(52,211,153,.5); color:#a7f3d0;">🖨️ Imprimir Guía Nivel 0 (A4)</button>
       </div>
       <span class="mode-hint" id="modeHint">Modo activo: Enfoque exclusivo en Q + Ecuaciones + Función Lineal</span>
     </div>
     <div class="tabs">
-      <button class="tab-btn active" data-tab="teoria" onclick="openTab('teoria')">🧭 Empezá por Acá (Teoría)</button>
+      <button class="tab-btn active" data-tab="cero" onclick="openTab('cero')">🟢 Desde Cero (Básico)</button>
+      <button class="tab-btn" data-tab="teoria" onclick="openTab('teoria')">🧭 Guía y Reglas</button>
       <button class="tab-btn" data-tab="taller-q" onclick="openTab('taller-q')">🧮 Taller Q y Propiedades</button>
       <button class="tab-btn" data-tab="ecuaciones" onclick="openTab('ecuaciones')">⚖️ Taller Ecuaciones en Q</button>
       <button class="tab-btn" data-tab="lineal" onclick="openTab('lineal')">📈 Graficador Función Lineal</button>
       <button class="tab-btn" data-tab="diciembre" onclick="openTab('diciembre')">📊 Estadística y Not. Cient. (Dic.)</button>
       <button class="tab-btn" data-tab="simulacro" onclick="openTab('simulacro')">📝 Simulacro y Flashcards</button>
+      <button class="tab-btn" data-tab="oral" onclick="openTab('oral')">🎤 Oralidad y Audio</button>
     </div>
   </nav>
 
+  <!-- ================= TAB 0: DESDE CERO (PRACTICA BASICA SIN FRICCION) ================= -->
+  <section id="tab-cero" class="tab-panel active">
+    <div class="card" style="border-color:rgba(52,211,153,0.45);">
+      <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;">
+        <div>
+          <h2 style="margin:0;">🟢 Empezá Desde Cero · 4 Mini-Prácticas de 1 Solo Paso</h2>
+          <p style="margin:4px 0 0;color:#cbd5e1;font-size:0.92rem;">Dominá primero estos 4 ladrillos básicos (sin cuentas largas) antes de pasar al Taller Q y a Ecuaciones.</p>
+        </div>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;">
+          <button type="button" class="btn ok sm" onclick="printWorksheet('nivel0')">🖨️ Imprimir Guía Nivel 0 (A4)</button>
+          <button type="button" class="btn sec sm" onclick="previewWorksheet('nivel0')">👁️ Ver Hoja A4</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="cero-grid">
+      <div class="cero-box" id="cero-frac-box"></div>
+      <div class="cero-box" id="cero-terms-box"></div>
+      <div class="cero-box" id="cero-signs-box"></div>
+      <div class="cero-box" id="cero-eq1-box"></div>
+    </div>
+
+    <div class="card" style="margin-top:14px;">
+      <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:8px;">
+        <div>
+          <h2 style="margin:0;">🧩 Memotest &amp; Emparejar Express (Conceptos Básicos)</h2>
+          <p style="margin:2px 0 0;color:#94a3b8;font-size:0.88rem;">Uní cada concepto con su regla en criollo. En celular usá <strong>Emparejar rápido</strong>.</p>
+        </div>
+      </div>
+      <div class="memo-toolbar">
+        <div style="display:flex;gap:6px;flex-wrap:wrap;">
+          <button type="button" class="btn sec sm active" data-matdeck="q">🍕 Fracciones y Reglas</button>
+          <button type="button" class="btn sec sm" data-matdeck="eq">⚖️ Ecuaciones y Lineal</button>
+        </div>
+      </div>
+      <div class="memo-mode-row">
+        <button type="button" class="btn sm active" data-matmode="flip">🃏 Memotest (dar vuelta)</button>
+        <button type="button" class="btn sec sm" data-matmode="match">🔗 Emparejar rápido (ideal celu)</button>
+        <button type="button" class="btn sec sm" id="btn-mat-memo-reset">↻ Reiniciar</button>
+        <span class="memo-stats" id="mat-memo-stats">Pares: 0 / 6 · Intentos: 0</span>
+      </div>
+      <div id="mat-memotest-stage"></div>
+    </div>
+  </section>
+
   <!-- ================= TAB 1: TEORIA PASO A PASO ================= -->
-  <section id="tab-teoria" class="tab-panel active">
+  <section id="tab-teoria" class="tab-panel">
     <div class="card">
       <h2>🎯 Qué te evalúan mañana (Jueves 26/11 y Viernes 27/11) <span class="pill urgent">Comunicado Oficial 1</span></h2>
       <div class="grid-3">
@@ -1289,6 +1377,29 @@
     </div>
   </section>
 
+  <!-- ================= TAB ORALIDAD Y AUDIO ================= -->
+  <section id="tab-oral" class="tab-panel">
+    <div class="card">
+      <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;">
+        <div>
+          <h2 style="margin:0;">🎤 Explicá en Voz Alta (Audio + Dictado Editable)</h2>
+          <p style="margin:4px 0 0;color:#cbd5e1;font-size:0.9rem;">
+            Tocá <strong>🎤 Grabar respuesta</strong> para dictar en español argentino (mantiene la pantalla despierta en el celu y muestra vista previa en vivo). Si querés escuchar tu voz grabada, usá <strong>🎙️ Audio (escucharme)</strong>; luego tocá <strong>🔍 Evaluar mi respuesta</strong>.
+          </p>
+        </div>
+        <span class="pill ok" id="mat-oral-badge">0 / 6 respondidas</span>
+      </div>
+      <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-top:10px;padding-top:10px;border-top:1px dashed rgba(148,163,184,0.25);">
+        <span style="font-size:0.84rem;color:#94a3b8;">💡 <em>Tip: explicá como si se lo contaras a un compañero, sin miedo.</em></span>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;">
+          <button type="button" class="btn sec sm" id="btn-mat-oral-copy">📋 Copiar respuestas</button>
+          <button type="button" class="btn ok sm" id="btn-mat-oral-print">🖨️ Imprimir respuestas (A4)</button>
+        </div>
+      </div>
+    </div>
+    <div id="mat-oral-list"></div>
+  </section>
+
 </div>
 
 <script>
@@ -1339,7 +1450,8 @@ const state = {
   simType: '2c',
   simAns: { '2c': {}, 'dic': {} },
   fcMastered: {},
-  fcFilter: 'all'
+  fcFilter: 'all',
+  oralAnswers: {}
 };
 try {
   const saved = JSON.parse(localStorage.getItem(STORAGE_KEY) || '{}');
@@ -1347,6 +1459,7 @@ try {
   if (typeof saved.streak === 'number') state.streak = saved.streak;
   if (typeof saved.sim2cScore === 'number') state.sim2cScore = saved.sim2cScore;
   if (saved.fcMastered) state.fcMastered = saved.fcMastered;
+  if (saved.oralAnswers) state.oralAnswers = saved.oralAnswers;
 } catch (_) {}
 
 function saveState() {
@@ -2299,6 +2412,40 @@ function toggleFCMaster(idx) {
 
 // ==================== IMPRESION A4 POR NIVELES ====================
 const PRINT_LEVELS = {
+  nivel0: {
+    title: 'GUÍA NIVEL 0 · DESDE CERO (EJERCICIOS DE 1 SOLO PASO)',
+    sub: 'Para agarrar confianza paso a paso antes de las cuentas combinadas largas',
+    modelHTML: '<b>👀 Ejemplo Modelo:</b> <b>Simplificar:</b> <span class="math">6/12 ÷2 → 3/6 ÷3 → <b>1/2</b></span> &nbsp;|&nbsp; <b>Signos:</b> <span class="math">−3 · (−4) = <b>+12</b></span> &nbsp;|&nbsp; <b>Despejar:</b> <span class="math">x + 5 = 12 ⇒ x = 12 − 5 = <b>7</b></span>.',
+    blocks: [
+      {
+        sec: 'Bloque 1 · Simplificar Fracciones (hasta la irreducible)',
+        items: [
+          { code: '1.1)', txt: 'Simplificá: &nbsp; a) <span class="math">6/12 =</span> _____ &nbsp;&nbsp; b) <span class="math">8/12 =</span> _____ &nbsp;&nbsp; c) <span class="math">10/15 =</span> _____ &nbsp;&nbsp; d) <span class="math">12/18 =</span> _____', lines: 2 },
+          { code: '1.2)', txt: 'Decí si son equivalentes (=) o distintas (≠): &nbsp; a) <span class="math">1/2</span> y <span class="math">3/6</span> ____ &nbsp;&nbsp; b) <span class="math">2/3</span> y <span class="math">4/9</span> ____', lines: 1 }
+        ]
+      },
+      {
+        sec: 'Bloque 2 · Separar en Términos (dibujá los arcos arriba) y Regla de Signos',
+        items: [
+          { code: '2.1)', txt: 'Separá en términos y resolvé: &nbsp; a) <span class="math">3 · 4 + 10 : 2 − 1 =</span> &nbsp;&nbsp;&nbsp;&nbsp; b) <span class="math">20 − 4 · 3 + 2 =</span>', lines: 2 },
+          { code: '2.2)', txt: 'Regla de signos: &nbsp; a) <span class="math">−3 · (−4) =</span> ___ &nbsp; b) <span class="math">−12 : 3 =</span> ___ &nbsp; c) <span class="math">5 · (−2) =</span> ___ &nbsp; d) <span class="math">−18 : (−6) =</span> ___', lines: 1 }
+        ]
+      },
+      {
+        sec: 'Bloque 3 · Despejes Cortos de 1 Solo Paso',
+        items: [
+          { code: '3.1)', txt: 'a) <span class="math">x + 5 = 12</span> &nbsp;&nbsp;&nbsp; b) <span class="math">x − 4 = 9</span> &nbsp;&nbsp;&nbsp; c) <span class="math">3x = 15</span> &nbsp;&nbsp;&nbsp; d) <span class="math">x / 2 = 6</span>', lines: 2 }
+        ]
+      }
+    ],
+    sols: [
+      ['1.1', 'a) 1/2 · b) 2/3 · c) 2/3 · d) 2/3'],
+      ['1.2', 'a) = (equivalentes) · b) ≠'],
+      ['2.1', 'a) 12 + 5 − 1 = 16 · b) 20 − 12 + 2 = 10'],
+      ['2.2', 'a) +12 · b) −4 · c) −10 · d) +3'],
+      ['3.1', 'a) x=7 · b) x=13 · c) x=5 · d) x=12']
+    ]
+  },
   basico: {
     title: 'GUÍA PRÁCTICA · NIVEL 1: BÁSICO (DESDE CERO)',
     sub: 'Calentamiento OPCIONAL de signos con Enteros (NO se evalúa suelto mañana) + Bases de Q, Ecuaciones simples y Función Lineal',
@@ -2534,7 +2681,454 @@ function printWorksheet(lvlKey) {
   setTimeout(() => window.print(), 120);
 }
 
+// ==================== DESDE CERO + MEMOTEST + ORALIDAD ====================
+function initCeroModule() {
+  // 1. Fracción visual y simplificar
+  const FRAC_BANK = [
+    { n: 6, d: 12 }, { n: 8, d: 12 }, { n: 10, d: 15 }, { n: 9, d: 12 }, { n: 12, d: 18 }, { n: 6, d: 10 }
+  ];
+  let fi = 0, curN = FRAC_BANK[0].n, curD = FRAC_BANK[0].d, fMsg = '';
+
+  function renderFracBox() {
+    const box = document.getElementById('cero-frac-box');
+    if (!box) return;
+    const isIrred = gcd(curN, curD) === 1;
+    const segs = Array.from({ length: curD }, (_, k) => `<div class="frac-seg ${k < curN ? 'on' : ''}"></div>`).join('');
+    box.innerHTML = `
+      <h3>1. 🍕 Ver y Simplificar Fracciones</h3>
+      <p style="margin:0;font-size:0.84rem;color:#cbd5e1;">Dividí arriba y abajo por el mismo número hasta que no se pueda achicar más:</p>
+      <div class="frac-bar">${segs}</div>
+      <div style="text-align:center;font-size:1.35rem;font-weight:800;margin:6px 0;">
+        ${curN} / ${curD} ${isIrred ? '<span class="pill ok" style="margin-left:6px;">✅ ¡Irreducible!</span>' : ''}
+      </div>
+      <div style="display:flex;gap:6px;justify-content:center;flex-wrap:wrap;margin-top:8px;">
+        <button type="button" class="btn sm" data-fdiv="2" ${isIrred ? 'disabled' : ''}>÷ 2</button>
+        <button type="button" class="btn sm" data-fdiv="3" ${isIrred ? 'disabled' : ''}>÷ 3</button>
+        <button type="button" class="btn sm" data-fdiv="5" ${isIrred ? 'disabled' : ''}>÷ 5</button>
+        <button type="button" class="btn sec sm" id="btn-f-next">Siguiente →</button>
+      </div>
+      ${fMsg ? `<div style="margin-top:8px;font-size:0.84rem;font-weight:700;color:${fMsg.startsWith('✅') ? '#34d399' : '#fca5a5'};text-align:center;">${fMsg}</div>` : ''}`;
+    box.querySelectorAll('[data-fdiv]').forEach(b => b.addEventListener('click', () => {
+      const k = Number(b.getAttribute('data-fdiv'));
+      if (curN % k === 0 && curD % k === 0) {
+        curN /= k; curD /= k;
+        fMsg = gcd(curN, curD) === 1 ? `✅ ¡Listo! Llegaste a la fracción irreducible (${curN}/${curD}).` : `✅ Bien, ahora probá seguir achicando ${curN}/${curD}.`;
+        if (gcd(curN, curD) === 1) addStreak(true);
+      } else {
+        fMsg = `❌ No se puede dividir ${curN} y ${curD} por ${k} exacto. Probá otro.`;
+      }
+      renderFracBox();
+    }));
+    document.getElementById('btn-f-next')?.addEventListener('click', () => {
+      fi = (fi + 1) % FRAC_BANK.length; curN = FRAC_BANK[fi].n; curD = FRAC_BANK[fi].d; fMsg = ''; renderFracBox();
+    });
+  }
+
+  // 2. Separar en términos a 1 clic
+  const TERM_BANK = [
+    { tokens: ['3', '·', '4', '+', '10', ':', '2', '−', '1'], cuts: [3, 7], exp: 'Cortan el + y el − de afuera: quedan 3 términos (12 + 5 − 1 = 16).' },
+    { tokens: ['20', '−', '4', '·', '3', '+', '2'], cuts: [1, 5], exp: 'Cortan el − y el + de afuera: primero 4·3=12, luego 20 − 12 + 2 = 10.' },
+    { tokens: ['8', ':', '2', '+', '5', '·', '2'], cuts: [3], exp: 'Solo corta el + del medio: quedan 2 términos (4 + 10 = 14).' }
+  ];
+  let ti = 0, tPicked = {}, tMsg = '';
+  function renderTermsBox() {
+    const box = document.getElementById('cero-terms-box');
+    if (!box) return;
+    const item = TERM_BANK[ti];
+    const html = item.tokens.map((tk, idx) => {
+      if (['+', '−', '·', ':'].includes(tk)) {
+        const st = tPicked[idx];
+        return `<button type="button" class="term-op ${st === true ? 'ok' : st === false ? 'bad' : ''}" data-tidx="${idx}">${tk}</button>`;
+      }
+      return `<span>${tk}</span>`;
+    }).join('');
+    box.innerHTML = `
+      <h3>2. ✂️ Separar en Términos (Tocá los cortes)</h3>
+      <p style="margin:0;font-size:0.84rem;color:#cbd5e1;">Tocá solo los signos <strong>+</strong> y <strong>−</strong> que separan términos (nunca los · ni :):</p>
+      <div class="term-expr">${html}</div>
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;">
+        <span style="font-size:0.83rem;font-weight:700;color:#fde68a;">${tMsg}</span>
+        <button type="button" class="btn sec sm" id="btn-t-next">Otro cálculo →</button>
+      </div>`;
+    box.querySelectorAll('[data-tidx]').forEach(b => b.addEventListener('click', () => {
+      const idx = Number(b.getAttribute('data-tidx'));
+      const ok = item.cuts.includes(idx);
+      tPicked[idx] = ok;
+      const allFound = item.cuts.every(c => tPicked[c] === true);
+      tMsg = ok ? (allFound ? '✅ ' + item.exp : '✅ ¡Bien! Buscá si hay otro + o −.') : '❌ Multiplicar (·) y dividir (:) NO cortan términos.';
+      if (allFound) addStreak(true);
+      renderTermsBox();
+    }));
+    document.getElementById('btn-t-next')?.addEventListener('click', () => {
+      ti = (ti + 1) % TERM_BANK.length; tPicked = {}; tMsg = ''; renderTermsBox();
+    });
+  }
+
+  // 3. Regla de signos
+  const SIGN_BANK = [
+    { q: '−3 · (−4) = ?', opts: ['+12', '−12', '−7', '+7'], ans: 0, exp: 'Menos por menos = MÁS (+12).' },
+    { q: '−12 : 3 = ?', opts: ['+4', '−4', '−9', '+9'], ans: 1, exp: 'Menos dividido más = MENOS (−4).' },
+    { q: '5 · (−2) = ?', opts: ['+10', '−10', '+3', '−3'], ans: 1, exp: 'Más por menos = MENOS (−10).' },
+    { q: '−18 : (−6) = ?', opts: ['−3', '+3', '−12', '+12'], ans: 1, exp: 'Menos dividido menos = MÁS (+3).' }
+  ];
+  let si = 0, sAns = null;
+  function renderSignsBox() {
+    const box = document.getElementById('cero-signs-box');
+    if (!box) return;
+    const item = SIGN_BANK[si];
+    box.innerHTML = `
+      <h3>3. ⚡ Regla de Signos Rápida</h3>
+      <p style="margin:0;font-size:0.84rem;color:#cbd5e1;">Signos iguales da <strong>+</strong> · Signos distintos da <strong>−</strong>:</p>
+      <div style="font-size:1.3rem;font-weight:800;text-align:center;margin:10px 0;">${item.q}</div>
+      <div style="display:flex;gap:6px;justify-content:center;flex-wrap:wrap;">
+        ${item.opts.map((o, i) => `<button type="button" class="btn sm ${sAns === null ? 'sec' : (i === item.ans ? 'ok' : (i === sAns ? 'warn' : 'sec'))}" data-sopt="${i}">${o}</button>`).join('')}
+      </div>
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-top:10px;gap:6px;">
+        <span style="font-size:0.83rem;font-weight:700;color:${sAns === item.ans ? '#34d399' : '#fca5a5'};">${sAns !== null ? (sAns === item.ans ? '✅ ' : '❌ ') + item.exp : ''}</span>
+        <button type="button" class="btn sec sm" id="btn-s-next">Siguiente →</button>
+      </div>`;
+    box.querySelectorAll('[data-sopt]').forEach(b => b.addEventListener('click', () => {
+      if (sAns !== null) return;
+      sAns = Number(b.getAttribute('data-sopt'));
+      addStreak(sAns === item.ans);
+      renderSignsBox();
+    }));
+    document.getElementById('btn-s-next')?.addEventListener('click', () => {
+      si = (si + 1) % SIGN_BANK.length; sAns = null; renderSignsBox();
+    });
+  }
+
+  // 4. Despejes de 1 solo paso
+  const EQ1_BANK = [
+    { q: 'x + 5 = 12', opts: ['x = 7', 'x = 17', 'x = 60', 'x = 5'], ans: 0, exp: 'El +5 pasa restando al otro lado: 12 − 5 = 7.' },
+    { q: 'x − 4 = 9', opts: ['x = 5', 'x = 13', 'x = 36', 'x = −5'], ans: 1, exp: 'El −4 pasa sumando al otro lado: 9 + 4 = 13.' },
+    { q: '3 · x = 15', opts: ['x = 12', 'x = 45', 'x = 5', 'x = 18'], ans: 2, exp: 'El 3 que multiplica pasa dividiendo: 15 : 3 = 5.' },
+    { q: 'x / 2 = 6', opts: ['x = 3', 'x = 8', 'x = 4', 'x = 12'], ans: 3, exp: 'El 2 que divide pasa multiplicando: 6 · 2 = 12.' }
+  ];
+  let ei = 0, eAns = null;
+  function renderEq1Box() {
+    const box = document.getElementById('cero-eq1-box');
+    if (!box) return;
+    const item = EQ1_BANK[ei];
+    box.innerHTML = `
+      <h3>4. ⚖️ Despejar x en 1 Solo Paso</h3>
+      <p style="margin:0;font-size:0.84rem;color:#cbd5e1;">Lo que suma pasa restando; lo que multiplica pasa dividiendo:</p>
+      <div style="font-size:1.3rem;font-weight:800;text-align:center;margin:10px 0;color:#fde68a;">${item.q}</div>
+      <div style="display:flex;gap:6px;justify-content:center;flex-wrap:wrap;">
+        ${item.opts.map((o, i) => `<button type="button" class="btn sm ${eAns === null ? 'sec' : (i === item.ans ? 'ok' : (i === eAns ? 'warn' : 'sec'))}" data-eopt="${i}">${o}</button>`).join('')}
+      </div>
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-top:10px;gap:6px;">
+        <span style="font-size:0.83rem;font-weight:700;color:${eAns === item.ans ? '#34d399' : '#fca5a5'};">${eAns !== null ? (eAns === item.ans ? '✅ ' : '❌ ') + item.exp : ''}</span>
+        <button type="button" class="btn sec sm" id="btn-e-next">Siguiente →</button>
+      </div>`;
+    box.querySelectorAll('[data-eopt]').forEach(b => b.addEventListener('click', () => {
+      if (eAns !== null) return;
+      eAns = Number(b.getAttribute('data-eopt'));
+      addStreak(eAns === item.ans);
+      renderEq1Box();
+    }));
+    document.getElementById('btn-e-next')?.addEventListener('click', () => {
+      ei = (ei + 1) % EQ1_BANK.length; eAns = null; renderEq1Box();
+    });
+  }
+
+  renderFracBox(); renderTermsBox(); renderSignsBox(); renderEq1Box();
+}
+
+function initMatMemoModule() {
+  const DECKS = {
+    q: [
+      { id: 'q1', left: 'Simplificar', right: 'Dividir arriba y abajo por el mismo número' },
+      { id: 'q2', left: 'Exponente negativo', right: 'Da vuelta la fracción (ej. (3/2)⁻¹ = 2/3)' },
+      { id: 'q3', left: 'Arcos de términos', right: 'Cortan solo los + y − de afuera' },
+      { id: 'q4', left: 'Simplificar uno a uno', right: '1 numerador con 1 solo denominador' },
+      { id: 'q5', left: 'Decimal periódico puro', right: 'Tantos 9 abajo como cifras bajo el arco' },
+      { id: 'q6', left: 'Periódico mixto', right: 'Se resta toda la parte no periódica' }
+    ],
+    eq: [
+      { id: 'e1', left: 'Despejar x', right: 'Dejar la x sola pasando con operación contraria' },
+      { id: 'e2', left: 'S = ∅', right: 'Sin solución (ej. 0 = 38)' },
+      { id: 'e3', left: 'S = Q', right: 'Infinitas soluciones (ej. 0 = 0)' },
+      { id: 'e4', left: 'm en y = mx + b', right: 'Pendiente (sube si m>0, baja si m<0)' },
+      { id: 'e5', left: 'b en y = mx + b', right: 'Ordenada al origen (corte con eje Y)' },
+      { id: 'e6', left: 'Raíz X₀ = −b/m', right: 'Donde la recta corta al eje X (y = 0)' }
+    ]
+  };
+  let m = { deck: 'q', mode: 'flip', cards: [], flipped: [], matched: {}, attempts: 0, locked: false, left: [], right: [], selL: null, wrong: null };
+  function shuf(arr) { const a = arr.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; }
+  function resetM() {
+    const pairs = DECKS[m.deck];
+    m.flipped = []; m.matched = {}; m.attempts = 0; m.locked = false; m.selL = null; m.wrong = null;
+    m.cards = shuf(pairs.flatMap(p => [{ pid: p.id, side: 'Concepto', label: p.left }, { pid: p.id, side: 'Clave', label: p.right }]));
+    m.left = shuf(pairs.map(p => ({ pid: p.id, label: p.left })));
+    m.right = shuf(pairs.map(p => ({ pid: p.id, label: p.right })));
+    renderM();
+  }
+  function renderM() {
+    const stage = document.getElementById('mat-memotest-stage');
+    const stats = document.getElementById('mat-memo-stats');
+    if (!stage) return;
+    const pairs = DECKS[m.deck], found = Object.keys(m.matched).length;
+    if (stats) stats.textContent = `Pares: ${found} / ${pairs.length} · Intentos: ${m.attempts}`;
+    const win = found === pairs.length ? `<div class="callout ok" style="margin:0 0 10px;">🎉 ¡Completaste los ${pairs.length} pares en ${m.attempts} intentos!</div>` : '';
+    if (m.mode === 'flip') {
+      stage.innerHTML = win + `<div class="memo-grid">${m.cards.map((c, idx) => {
+        const isM = !!m.matched[c.pid], isF = m.flipped.includes(idx), isW = isF && m.flipped.length === 2 && m.locked && !isM;
+        return `<button type="button" class="memo-card ${isM ? 'matched' : isW ? 'wrong' : isF ? 'flipped' : ''}" data-mmidx="${idx}" ${isM ? 'disabled' : ''}>${(isM || isF) ? `<span class="memo-tag">${c.side}</span><span>${c.label}</span>` : '<span>🧮</span><span style="font-size:0.72rem;opacity:0.75;">Tocar</span>'}</button>`;
+      }).join('')}</div>`;
+      stage.querySelectorAll('[data-mmidx]').forEach(b => b.addEventListener('click', () => {
+        if (m.locked) return;
+        const idx = Number(b.getAttribute('data-mmidx')), c = m.cards[idx];
+        if (!c || m.matched[c.pid] || m.flipped.includes(idx)) return;
+        m.flipped.push(idx);
+        if (m.flipped.length === 2) {
+          m.attempts++;
+          const [i1, i2] = m.flipped;
+          if (m.cards[i1].pid === m.cards[i2].pid) { m.matched[m.cards[i1].pid] = true; m.flipped = []; renderM(); }
+          else { m.locked = true; renderM(); setTimeout(() => { m.flipped = []; m.locked = false; renderM(); }, 850); }
+        } else renderM();
+      }));
+    } else {
+      stage.innerHTML = win + `<div class="match-grid">
+        <div class="match-col">${m.left.map(it => `<button type="button" class="match-item ${m.matched[it.pid] ? 'matched' : (m.wrong?.l === it.pid ? 'wrong' : (m.selL === it.pid ? 'selected' : ''))}" data-mml="${it.pid}" ${m.matched[it.pid] ? 'disabled' : ''}>${it.label}</button>`).join('')}</div>
+        <div class="match-col">${m.right.map(it => `<button type="button" class="match-item ${m.matched[it.pid] ? 'matched' : (m.wrong?.r === it.pid ? 'wrong' : '')}" data-mmr="${it.pid}" ${m.matched[it.pid] ? 'disabled' : ''}>${it.label}</button>`).join('')}</div>
+      </div>`;
+      stage.querySelectorAll('[data-mml]').forEach(b => b.addEventListener('click', () => { if (!m.locked) { m.selL = b.getAttribute('data-mml'); renderM(); } }));
+      stage.querySelectorAll('[data-mmr]').forEach(b => b.addEventListener('click', () => {
+        if (m.locked || !m.selL) return;
+        const rp = b.getAttribute('data-mmr'); m.attempts++;
+        if (rp === m.selL) { m.matched[rp] = true; m.selL = null; renderM(); }
+        else { m.wrong = { l: m.selL, r: rp }; m.locked = true; renderM(); setTimeout(() => { m.wrong = null; m.selL = null; m.locked = false; renderM(); }, 700); }
+      }));
+    }
+  }
+  document.querySelectorAll('[data-matdeck]').forEach(b => b.addEventListener('click', () => {
+    m.deck = b.getAttribute('data-matdeck');
+    document.querySelectorAll('[data-matdeck]').forEach(x => x.classList.toggle('active', x === b));
+    resetM();
+  }));
+  document.querySelectorAll('[data-matmode]').forEach(b => b.addEventListener('click', () => {
+    m.mode = b.getAttribute('data-matmode');
+    document.querySelectorAll('[data-matmode]').forEach(x => { x.classList.toggle('active', x === b); x.classList.toggle('sec', x !== b); });
+    renderM();
+  }));
+  document.getElementById('btn-mat-memo-reset')?.addEventListener('click', resetM);
+  resetM();
+}
+
+function initMatOralModule() {
+  const ITEMS = [
+    { id: 'mo1', unit: 'Fracciones', q: '¿Qué es simplificar una fracción y cómo se simplifica "uno a uno" en una multiplicación?',
+      hint: 'Incluí: dividir arriba y abajo por el mismo número, fracción irreducible, tachar 1 numerador con 1 denominador.',
+      model: 'Simplificar es dividir el numerador y el denominador por el mismo número hasta que quede irreducible. En multiplicaciones se tacha 1 número de arriba con 1 solo número de abajo (del mismo lado o cruzados).',
+      kws: [{ l: 'Dividir arriba y abajo', r: 'divid.*(arriba|abajo|numerador|denominador|mismo)' }, { l: 'Irreducible', r: 'irreduc' }, { l: '1 numerador con 1 denominador', r: '(un|uno|1).*(numerador|arriba).*(denominador|abajo)|uno a uno' }] },
+    { id: 'mo2', unit: 'Términos y Signos', q: '¿Cómo se separa en términos un cálculo combinado y cuál es la regla de signos al multiplicar o dividir?',
+      hint: 'Incluí: signos + y − fuera de paréntesis, signos iguales da positivo, signos distintos da negativo.',
+      model: 'Para separar en términos se marcan arcos cortando únicamente en los signos + y − que están fuera de paréntesis o raíces. Al multiplicar o dividir, signos iguales dan positivo (+) y signos distintos dan negativo (−).',
+      kws: [{ l: 'Cortan + y − de afuera', r: '(mas|menos|\\+|\\-).*fuera|parentesis|arcos' }, { l: 'Signos iguales = +', r: 'igual.*(positiv|mas|\\+)' }, { l: 'Signos distintos = −', r: '(distint|diferent).*(negativ|menos|\\-)' }] },
+    { id: 'mo3', unit: 'Decimales y Potencias', q: '¿Cómo se pasa un decimal periódico mixto a fracción y qué hace un exponente negativo?',
+      hint: 'Incluí: restar toda la parte no periódica, 9 por cada cifra del arco y 0 por las sin arco; exponente negativo da vuelta la fracción.',
+      model: 'En el periódico mixto se pone todo el número sin coma y se le resta toda la parte no periódica; abajo va un 9 por cada cifra con arco y un 0 por cada cifra decimal sin arco. Un exponente negativo invierte (da vuelta) la fracción.',
+      kws: [{ l: 'Restar parte no periódica', r: 'rest.*no periodic' }, { l: '9 y 0 abajo', r: '(9|nueve).*(0|cero)' }, { l: 'Exponente negativo da vuelta', r: '(negativ).*(vuelta|inviert|invert)' }] },
+    { id: 'mo4', unit: 'Ecuaciones en Q', q: '¿Qué significa despejar x y cuáles son los 3 tipos de conjunto solución (S)?',
+      hint: 'Incluí: dejar la x sola con operación contraria; solución única, sin solución (S = ∅) e infinitas (S = Q).',
+      model: 'Despejar x es dejarla sola de un lado del igual pasando los números con la operación contraria. Los 3 resultados posibles son: solución única, sin solución (0 = número ⇒ S = ∅) o infinitas soluciones (0 = 0 ⇒ S = Q).',
+      kws: [{ l: 'Dejar x sola / operación contraria', r: '(sola|despej|contraria|opuesta)' }, { l: 'Sin solución (S = ∅)', r: 'sin solucion|vacio|imposible' }, { l: 'Infinitas (S = Q)', r: 'infinit' }] },
+    { id: 'mo5', unit: 'Función Lineal', q: 'En la recta y = m·x + b, ¿qué indican m, b y la raíz X₀?',
+      hint: 'Incluí: m pendiente (si sube o baja), b ordenada al origen (eje Y), X₀ corte con eje X.',
+      model: 'm es la pendiente e indica la inclinación (si m>0 sube, si m<0 baja); b es la ordenada al origen donde la recta corta al eje vertical Y; y la raíz X₀ = −b/m es donde corta al eje horizontal X.',
+      kws: [{ l: 'm = pendiente', r: 'pendiente|inclinacion|sube|baja' }, { l: 'b = ordenada al origen / eje Y', r: 'ordenada|eje y|vertical' }, { l: 'X₀ = corte con eje X', r: 'raiz|eje x|horizontal' }] },
+    { id: 'mo6', unit: 'Existencia y Unicidad', q: '¿Qué dos condiciones tiene que cumplir una relación para ser Función?',
+      hint: 'Incluí: existencia (todos tienen salida) y unicidad (una sola salida, no dos flechas).',
+      model: 'Debe cumplir Existencia (cada elemento del primer conjunto tiene que tener al menos una imagen) y Unicidad (esa imagen debe ser única: no pueden salir dos flechas del mismo valor de x).',
+      kws: [{ l: 'Existencia', r: 'existenc|todos.*tienen|al menos' }, { l: 'Unicidad (una sola salida)', r: 'unicidad|unica|una sola|dos flechas' }] }
+  ];
+  function normS(s) { return String(s || '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/\s+/g, ' ').trim(); }
+  let rt = { activeId: null, activeMode: null, rec: null, want: false, sid: 0, timer: null, ptimer: null, wl: null, mr: null, ms: null, chunks: [], urls: {}, notice: {}, pend: {}, evals: {}, lastSeg: '', lastAt: 0 };
+  async function acqWL() { try { if ('wakeLock' in navigator && !rt.wl) { rt.wl = await navigator.wakeLock.request('screen'); rt.wl.addEventListener('release', () => { rt.wl = null; }); } } catch (_) {} }
+  function relWL() { try { if (rt.wl) { rt.wl.release(); rt.wl = null; } } catch (_) {} }
+  document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible' && rt.want) acqWL(); });
+  function updBadge() { const b = document.getElementById('mat-oral-badge'); if (b) b.textContent = `${ITEMS.filter(x => (state.oralAnswers[x.id] || '').trim()).length} / ${ITEMS.length} respondidas`; }
+  function updUi(qid) {
+    const mb = document.getElementById('mat-mic-' + qid), rb = document.getElementById('mat-rec-' + qid), ib = document.getElementById('mat-int-' + qid), lb = document.getElementById('mat-live-' + qid), ta = document.getElementById('mat-ta-' + qid);
+    const isD = rt.activeId === qid && rt.activeMode === 'dictate', isR = rt.activeId === qid && rt.activeMode === 'audiorec', has = ((ta?.value) || state.oralAnswers[qid] || '').trim().length > 0;
+    if (mb) { mb.classList.toggle('recording', isD); mb.textContent = isD ? '⏸️ Pausar / Detener' : (has ? '🎤 Continuar grabando' : '🎤 Grabar respuesta'); }
+    if (rb) { rb.classList.toggle('recording', isR); rb.textContent = isR ? '⏹️ Detener audio' : '🎙️ Audio (escucharme)'; }
+    if (ib) { const m = rt.notice[qid] || ''; ib.style.display = m ? 'block' : 'none'; ib.textContent = m; }
+    if (lb) { const p = (rt.pend[qid] || '').trim(); lb.style.display = (isD && p) ? 'block' : 'none'; lb.textContent = p ? ('💬 En vivo: ' + p) : ''; }
+  }
+  function appendSeg(qid, raw) {
+    const clean = String(raw || '').replace(/\s+/g, ' ').trim(); if (!clean) return false;
+    const now = Date.now();
+    if (rt.lastSeg && normS(clean) === normS(rt.lastSeg) && (now - rt.lastAt) < 3500) return false;
+    const ta = document.getElementById('mat-ta-' + qid), cur = (ta ? ta.value : (state.oralAnswers[qid] || '')).trim();
+    let add = clean;
+    if (cur) {
+      const pw = cur.split(/\s+/), nw = clean.split(/\s+/);
+      for (let k = Math.min(8, pw.length, nw.length); k >= 1; k--) {
+        if (normS(pw.slice(-k).join(' ')) === normS(nw.slice(0, k).join(' '))) { add = nw.slice(k).join(' ').trim(); break; }
+      }
+    }
+    if (!add) return false;
+    const merged = cur ? (cur + ' ' + add) : add;
+    if (ta) ta.value = merged;
+    state.oralAnswers[qid] = merged; rt.lastSeg = clean; rt.lastAt = now; saveState(); updBadge();
+    if (rt.evals[qid]) evalAns(qid);
+    return true;
+  }
+  function rescue(qid) { const p = (rt.pend[qid] || '').trim(); if (!p) return false; rt.pend[qid] = ''; return appendSeg(qid, p); }
+  function stopSes(keepNotice) {
+    const prev = rt.activeId; rt.want = false;
+    if (rt.timer) { clearTimeout(rt.timer); rt.timer = null; }
+    if (rt.ptimer) { clearTimeout(rt.ptimer); rt.ptimer = null; }
+    rt.sid++;
+    if (rt.rec) { try { rt.rec.onresult = null; rt.rec.onerror = null; rt.rec.onend = null; rt.rec.stop(); } catch (_) {} rt.rec = null; }
+    if (rt.mr && rt.mr.state !== 'inactive') { try { rt.mr.stop(); } catch (_) {} }
+    if (rt.ms) { try { rt.ms.getTracks().forEach(t => t.stop()); } catch (_) {} rt.ms = null; }
+    if (prev) { rescue(prev); const ta = document.getElementById('mat-ta-' + prev); if (ta) { state.oralAnswers[prev] = ta.value; saveState(); updBadge(); } }
+    rt.activeId = null; rt.activeMode = null; relWL();
+    if (prev) { rt.pend[prev] = ''; if (!keepNotice) rt.notice[prev] = ''; updUi(prev); }
+  }
+  function toggleDict(qid) {
+    if (rt.activeId === qid && rt.activeMode === 'dictate') {
+      rt.want = false; rt.activeId = null; rt.activeMode = null;
+      if (rt.timer) { clearTimeout(rt.timer); rt.timer = null; }
+      rt.notice[qid] = '⏳ Finalizando última frase...'; updUi(qid);
+      const curSid = rt.sid;
+      if (rt.rec) { try { rt.rec.stop(); } catch (_) {} }
+      if (rt.ptimer) clearTimeout(rt.ptimer);
+      rt.ptimer = setTimeout(() => {
+        if (rt.sid === curSid && !rt.want) { rescue(qid); rt.rec = null; relWL(); rt.notice[qid] = '✅ Grabación pausada y guardada.'; updUi(qid); }
+      }, 900);
+      document.getElementById('mat-ta-' + qid)?.focus(); return;
+    }
+    stopSes(false);
+    const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+    if (!SR) { rt.notice[qid] = 'Tu navegador no soporta dictado por voz. Usá Chrome/Edge o el micrófono del teclado.'; updUi(qid); return; }
+    rt.want = true; rt.activeId = qid; rt.activeMode = 'dictate'; rt.pend[qid] = ''; rt.lastSeg = ''; rt.lastAt = 0;
+    const mySid = ++rt.sid, isAnd = /Android/i.test(navigator.userAgent || '');
+    acqWL(); rt.notice[qid] = '🔴 Escuchando (es-AR · pantalla activa)... hablá tranquilo.'; updUi(qid);
+    function cyc() {
+      if (!rt.want || rt.sid !== mySid || rt.activeId !== qid) return;
+      try {
+        const inst = new SR(); inst.lang = 'es-AR'; inst.interimResults = true; inst.continuous = !isAnd;
+        inst.onresult = (ev) => {
+          if (rt.sid !== mySid) return;
+          let fin = '', inter = '';
+          for (let i = ev.resultIndex; i < ev.results.length; i++) {
+            const tr = ev.results[i][0]?.transcript || '';
+            if (ev.results[i].isFinal) fin += (fin ? ' ' : '') + tr; else inter += (inter ? ' ' : '') + tr;
+          }
+          if (fin.trim()) { rt.pend[qid] = ''; appendSeg(qid, fin); }
+          rt.pend[qid] = inter.trim();
+          rt.notice[qid] = rt.want ? '🔴 Escuchando (es-AR · pantalla activa)...' : '⏳ Finalizando última frase...';
+          updUi(qid);
+        };
+        inst.onerror = (ev) => {
+          if (rt.sid !== mySid) return;
+          if (ev.error === 'no-speech' && rt.want) return;
+          if (ev.error === 'not-allowed' || ev.error === 'service-not-allowed') { rt.notice[qid] = '⚠️ Permiso de micrófono bloqueado.'; stopSes(true); }
+        };
+        inst.onend = () => {
+          if (rt.sid !== mySid) return;
+          rescue(qid);
+          if (rt.want && rt.activeId === qid) { rt.timer = setTimeout(cyc, isAnd ? 220 : 120); }
+          else { if (rt.ptimer) { clearTimeout(rt.ptimer); rt.ptimer = null; } rt.rec = null; relWL(); rt.notice[qid] = '✅ Grabación pausada y guardada.'; updUi(qid); }
+        };
+        rt.rec = inst; inst.start();
+      } catch (_) { rt.notice[qid] = '⚠️ No se pudo iniciar el micrófono.'; stopSes(true); }
+    }
+    cyc();
+  }
+  async function toggleRec(qid) {
+    if (rt.activeId === qid && rt.activeMode === 'audiorec') { stopSes(false); return; }
+    stopSes(false);
+    if (!navigator.mediaDevices?.getUserMedia || typeof MediaRecorder === 'undefined') { rt.notice[qid] = 'Tu navegador no soporta grabación local.'; updUi(qid); return; }
+    try {
+      const stream = await navigator.mediaDevices.getUserMedia({ audio: true }), mr = new MediaRecorder(stream);
+      rt.activeId = qid; rt.activeMode = 'audiorec'; rt.ms = stream; rt.mr = mr; rt.chunks = [];
+      mr.ondataavailable = (e) => { if (e.data && e.data.size > 0) rt.chunks.push(e.data); };
+      mr.onstop = () => {
+        const blob = new Blob(rt.chunks, { type: mr.mimeType || 'audio/webm' });
+        if (rt.urls[qid]) URL.revokeObjectURL(rt.urls[qid]);
+        rt.urls[qid] = URL.createObjectURL(blob);
+        const box = document.getElementById('mat-aud-' + qid);
+        if (box) { box.style.display = 'flex'; box.innerHTML = `<span style="font-size:0.84rem;font-weight:700;">🎧 Tu audio:</span><audio controls src="${rt.urls[qid]}" style="height:34px;max-width:100%;"></audio>`; }
+      };
+      mr.start(); rt.notice[qid] = '🎙️ Grabando audio para escucharte...'; updUi(qid);
+    } catch (_) { rt.notice[qid] = '⚠️ No se pudo acceder al micrófono.'; updUi(qid); }
+  }
+  function evalAns(qid) {
+    const qObj = ITEMS.find(x => x.id === qid), ev = document.getElementById('mat-ev-' + qid), ta = document.getElementById('mat-ta-' + qid);
+    if (!qObj || !ev) return;
+    const raw = (ta ? ta.value : (state.oralAnswers[qid] || '')).trim();
+    if (!raw) { ev.style.display = 'block'; ev.innerHTML = `<strong style="color:#fbbf24;">⚠️ Todavía no hay texto para evaluar.</strong>`; return; }
+    const norm = normS(raw), hits = [], misses = [];
+    qObj.kws.forEach(k => (new RegExp(k.r, 'i').test(norm) ? hits : misses).push(k.l));
+    const pct = Math.round((hits.length / qObj.kws.length) * 100);
+    if (pct >= 65) addStreak(true);
+    rt.evals[qid] = { pct, hits, misses };
+    ev.style.display = 'block';
+    ev.innerHTML = `<div style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:6px;">
+      <strong>Sugerencia: ${hits.length} / ${qObj.kws.length} ideas clave (${pct}%)</strong>
+      <span style="font-weight:700;color:${pct >= 66 ? '#34d399' : '#fbbf24'};">${pct >= 66 ? '¡Muy bien explicado!' : 'Sumale lo que falta'}</span>
+    </div><div class="kw-pills">${hits.map(h => `<span class="kw-pill hit">✅ ${h}</span>`).join('')}${misses.map(m => `<span class="kw-pill miss">⬜ Falta: ${m}</span>`).join('')}</div>`;
+  }
+  const host = document.getElementById('mat-oral-list');
+  if (host) {
+    host.innerHTML = ITEMS.map((it, idx) => `<div class="oral-q-card">
+      <div style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:6px;margin-bottom:4px;">
+        <span class="pill ok">${it.unit}</span><span style="font-size:0.82rem;color:#94a3b8;">Consigna ${idx + 1} de ${ITEMS.length}</span>
+      </div>
+      <h3 style="margin:4px 0;font-size:1.03rem;">${idx + 1}. ${it.q}</h3>
+      <div style="font-size:0.83rem;color:#94a3b8;margin-bottom:6px;">💡 ${it.hint}</div>
+      <div class="oral-btn-row">
+        <button type="button" class="mic-btn" id="mat-mic-${it.id}" data-mdict="${it.id}">${(state.oralAnswers[it.id] || '').trim() ? '🎤 Continuar grabando' : '🎤 Grabar respuesta'}</button>
+        <button type="button" class="btn sec sm" id="mat-rec-${it.id}" data-mrec="${it.id}">🎙️ Audio (escucharme)</button>
+        <button type="button" class="btn sm" data-meval="${it.id}">🔍 Evaluar mi respuesta</button>
+        <button type="button" class="btn sec sm" data-mmod="${it.id}">📖 Ver respuesta modelo</button>
+        <button type="button" class="btn sec sm" data-mclr="${it.id}">🧹 Borrar</button>
+      </div>
+      <div class="interim-bar" id="mat-int-${it.id}" style="display:none;"></div>
+      <textarea class="oral-textarea" id="mat-ta-${it.id}" placeholder="Tocá '🎤 Grabar respuesta' para dictar o escribí acá...">${(state.oralAnswers[it.id] || '').replace(/</g, '&lt;')}</textarea>
+      <div class="live-preview-line" id="mat-live-${it.id}" style="display:none;"></div>
+      <div class="audio-player-box" id="mat-aud-${it.id}" style="display:none;"></div>
+      <div class="eval-result-box" id="mat-ev-${it.id}" style="display:none;"></div>
+      <div class="model-ans-box" id="mat-mod-${it.id}" style="display:none;"><strong>Respuesta modelo:</strong> ${it.model}</div>
+    </div>`).join('');
+    host.querySelectorAll('.oral-textarea').forEach(ta => ta.addEventListener('input', () => {
+      const qid = ta.id.replace('mat-ta-', ''); state.oralAnswers[qid] = ta.value; saveState(); updBadge(); updUi(qid);
+    }));
+    host.querySelectorAll('[data-mdict]').forEach(b => b.addEventListener('click', () => toggleDict(b.getAttribute('data-mdict'))));
+    host.querySelectorAll('[data-mrec]').forEach(b => b.addEventListener('click', () => toggleRec(b.getAttribute('data-mrec'))));
+    host.querySelectorAll('[data-meval]').forEach(b => b.addEventListener('click', () => evalAns(b.getAttribute('data-meval'))));
+    host.querySelectorAll('[data-mmod]').forEach(b => b.addEventListener('click', () => {
+      const el = document.getElementById('mat-mod-' + b.getAttribute('data-mmod')); if (el) el.style.display = el.style.display === 'none' ? 'block' : 'none';
+    }));
+    host.querySelectorAll('[data-mclr]').forEach(b => b.addEventListener('click', () => {
+      const qid = b.getAttribute('data-mclr'); delete state.oralAnswers[qid]; saveState();
+      const ta = document.getElementById('mat-ta-' + qid); if (ta) ta.value = '';
+      const ev = document.getElementById('mat-ev-' + qid); if (ev) ev.style.display = 'none';
+      updBadge(); updUi(qid);
+    }));
+    updBadge();
+  }
+  document.getElementById('btn-mat-oral-copy')?.addEventListener('click', () => {
+    const txt = ITEMS.map((it, i) => `${i + 1}. ${it.q}\nRespuesta: ${(state.oralAnswers[it.id] || '(sin responder)').trim()}`).join('\n\n');
+    navigator.clipboard?.writeText(txt);
+  });
+  document.getElementById('btn-mat-oral-print')?.addEventListener('click', () => {
+    document.getElementById('printSheet').innerHTML = `<h2>Matemática 3° · Mis Respuestas Orales</h2>` +
+      ITEMS.map((it, i) => `<div class="p-item"><div class="p-item-title">${i + 1}. ${it.q}</div><div>${(state.oralAnswers[it.id] || '(sin responder)').replace(/</g, '&lt;')}</div></div>`).join('');
+    document.getElementById('printPreviewOverlay').classList.add('open');
+    setTimeout(() => window.print(), 120);
+  });
+}
+
 // ==================== INIT ====================
+initCeroModule();
+initMatMemoModule();
+initMatOralModule();
 renderQTab();
 renderEqTab();
 renderLineTab();
