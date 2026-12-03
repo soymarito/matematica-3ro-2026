@@ -610,7 +610,7 @@
   <!-- ================= TAB 1: TEORIA PASO A PASO ================= -->
   <section id="tab-teoria" class="tab-panel">
     <div class="card">
-      <h2>🎯 Qué te evalúan mañana (Jueves 26/11 y Viernes 27/11) <span class="pill urgent">Comunicado Oficial 1</span></h2>
+      <h2>🎯 Qué te evalúan en la Mesa de Diciembre <span class="pill urgent">Intensificación 2026</span></h2>
       <div class="grid-3">
         <div class="callout urgent" style="margin:0;">
           <strong>1. Operaciones combinadas en Q y Propiedades</strong><br>
@@ -642,13 +642,16 @@
 
       <div class="callout ok" style="margin-top:12px;">
         <strong>💡 Aclaración sobre Opuestos, Anterior y Saldos con Enteros (Nivel 1 Básico):</strong><br>
-        Esos ejercicios de números enteros (<em>opuesto, anterior, deudas y sumas algebraicas</em>) <strong>NO se evalúan como tema suelto mañana</strong> (eran del Diagnóstico de marzo). Se incluyeron solo como <strong>calentamiento opcional de signos (<code>+</code> y <code>−</code>)</strong> para que no te equivoques con los signos en Fracciones (Q) y Ecuaciones. Si ya manejás bien los signos, podés ir directo a los 3 ejes de arriba.
+        Esos ejercicios de números enteros (<em>opuesto, anterior, deudas y sumas algebraicas</em>) <strong>NO se evalúan como tema suelto</strong> (eran del Diagnóstico de marzo). Se incluyeron solo como <strong>calentamiento opcional de signos (<code>+</code> y <code>−</code>)</strong> para que no te equivoques con los signos en Fracciones (Q) y Ecuaciones. Si ya manejás bien los signos, podés ir directo a los 3 ejes de arriba.
       </div>
     </div>
 
     <!-- PASO 0: DICCIONARIO VISUAL EN CRIOLLO DESDE CERO -->
     <div class="card" id="paso0Diccionario" style="border-color: rgba(56,189,248,.5);">
-      <h2>🧩 Paso 0 · Diccionario Visual en Criollo (Empezá acá si te sentís perdido) <span class="pill ok">Desde Cero Absoluto</span></h2>
+      <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:6px;">
+        <h2 style="margin:0;">🧩 Paso 0 · Diccionario Visual en Criollo (Empezá acá si te sentís perdido) <span class="pill ok">Desde Cero Absoluto</span></h2>
+        <button type="button" class="btn ok sm" onclick="printWorksheet('reglas')">📜 Imprimir Reglas + 8 Conceptos + Techitos (A4)</button>
+      </div>
       <p style="margin:0 0 8px;">Antes de meterte en cuentas largas, entendé cada palabrita suelta en <strong>2 minutos con ejemplos chiquitos</strong>. Sin vueltas ni palabras raras:</p>
 
       <div class="dict-grid">
@@ -1120,7 +1123,7 @@
         <div class="print-lvl-box" style="border-left:4px solid var(--emerald);">
           <div>
             <strong>🟢 Nivel 1 · Básico (Desde Cero)</strong>
-            <div style="font-size:0.82rem; color:var(--muted); margin-top:3px;">Calentamiento OPCIONAL de signos en Z (saldos −$850, opuesto, anterior — NO se evalúa suelto mañana) + bases de Q, ecuaciones simples y 2 rectas con grilla.</div>
+            <div style="font-size:0.82rem; color:var(--muted); margin-top:3px;">Calentamiento OPCIONAL de signos en Z (saldos −$850, opuesto, anterior) + bases de Q, ecuaciones simples y 2 rectas con grilla.</div>
           </div>
           <div style="display:flex; gap:6px; flex-wrap:wrap;">
             <button class="btn ok sm" onclick="printWorksheet('basico')">🖨️ Imprimir / PDF</button>
@@ -1256,7 +1259,7 @@
 
     <div class="card">
       <h2>🕵️ Detector "Cazá el Error Real" (Trampas de los TPs y Carpeta)</h2>
-      <p>Estos 5 errores aparecieron de verdad en hojas de la carpeta y trabajos prácticos. Tocá cuál es la falla exacta para no repetirla mañana:</p>
+      <p>Estos 5 errores aparecieron de verdad en hojas de la carpeta y trabajos prácticos. Tocá cuál es la falla exacta para no repetirla en la mesa:</p>
       <div id="errorHuntWrap"></div>
     </div>
   </section>
@@ -1373,7 +1376,7 @@
       <h2>📝 Simulacro de Examen <span class="pill urgent">Formato Real de Tu Profesora</span></h2>
       <div style="display:flex; flex-wrap:wrap; gap:8px; margin-bottom:12px; align-items:center; justify-content:space-between;">
         <div style="display:flex; flex-wrap:wrap; gap:8px;">
-          <button class="btn" id="btnSim2c" onclick="switchSim('2c')">🎯 Simulacro Compensación 26–27/11 (12 preg. · 3 Temas)</button>
+          <button class="btn" id="btnSim2c" onclick="switchSim('2c')">🎯 Simulacro 2° Cuatrimestre (12 preg. · 3 Temas)</button>
           <button class="btn sec" id="btnSimDic" onclick="switchSim('dic')">🏆 Integrador Diciembre (15 preg. · 5 Temas)</button>
         </div>
         <button class="btn sec sm" onclick="resetSim()">🔄 Reiniciar Simulacro</button>
@@ -1390,7 +1393,7 @@
       <h2>🃏 Flashcards de Repaso Rápido (18 Tarjetas)</h2>
       <div style="display:flex; gap:6px; flex-wrap:wrap; margin-bottom:12px;">
         <button class="btn sm" onclick="filterFC('all')">Todas (18)</button>
-        <button class="btn sm sec" onclick="filterFC('2c')">Solo Compensación 26–27/11</button>
+        <button class="btn sm sec" onclick="filterFC('2c')">Solo 2° Cuatrimestre</button>
         <button class="btn sm sec" onclick="filterFC('dic')">Solo Extra Diciembre</button>
       </div>
       <div class="grid-3" id="fcWrap"></div>
@@ -1508,7 +1511,7 @@ function setInstanceMode(mode) {
   const dicDet = document.getElementById('dicDetails');
   const hint = document.getElementById('modeHint');
   if (mode === 'comp2c') {
-    hint.textContent = 'Modo activo: Enfoque exclusivo en Q + Ecuaciones + Función Lineal (Mañana 26–27/11)';
+    hint.textContent = 'Modo activo: Enfoque exclusivo en Q + Ecuaciones + Función Lineal (2° Cuatrimestre)';
     if (dicDet) dicDet.open = false;
     switchSim('2c');
   } else if (mode === 'dic') {
@@ -2328,7 +2331,7 @@ function switchSim(t) {
   document.getElementById('btnSim2c').className = t === '2c' ? 'btn' : 'btn sec';
   document.getElementById('btnSimDic').className = t === 'dic' ? 'btn' : 'btn sec';
   document.getElementById('simBanner').innerHTML = t === '2c'
-    ? '<strong>Simulacro Exclusivo Mañana 26–27/11:</strong> 12 preguntas de los 3 ejes del Comunicado 1 (Operaciones y Propiedades en Q + Ecuaciones en Q + Función Lineal).'
+    ? '<strong>Simulacro 2° Cuatrimestre (Diciembre):</strong> 12 preguntas de los 3 ejes principales (Operaciones y Propiedades en Q + Ecuaciones en Q + Función Lineal).'
     : '<strong>Simulacro Integrador Diciembre:</strong> 15 preguntas que cubren los 5 ejes del Comunicado 2.';
   renderSim();
 }
@@ -2414,7 +2417,7 @@ function renderFlashcards() {
     return `<div class="fc-card ${mast ? 'mastered' : ''}" onclick="this.classList.toggle('flipped')">
       <div>
         <div style="display:flex;justify-content:space-between;align-items:center;gap:6px;margin-bottom:6px;">
-          <span class="pill ${c.cat === '2c' ? 'urgent' : 'ok'}">${c.cat === '2c' ? '26–27/11' : 'Dic.'}</span>
+          <span class="pill ${c.cat === '2c' ? 'urgent' : 'ok'}">${c.cat === '2c' ? '2° Cuat.' : 'Dic.'}</span>
           <button class="btn sec sm" onclick="event.stopPropagation(); toggleFCMaster(${c.idx})">${mast ? '✅ Sabida' : 'Marcar sabida'}</button>
         </div>
         <strong>${c.q}</strong>
@@ -2433,37 +2436,40 @@ function toggleFCMaster(idx) {
 // ==================== IMPRESION A4 POR NIVELES ====================
 const PRINT_LEVELS = {
   reglas: {
-    title: 'HOJA DE REGLAS Y FÓRMULAS CLAVE · MATEMÁTICA 3° AÑO',
-    sub: 'Resumen oficial para repasar antes de la mesa: Eje 1 (Estadística), Eje 2 (Q y Propiedades) y Eje 3 (Ecuaciones y Lineal)',
-    modelHTML: '<b>📌 Las 5 Reglas de Oro de la Profe:</b> 1) Dibujar arcos de términos en + y − de afuera. 2) Mostrar procedimientos (invertir división, pasos de potencias). 3) Simplificar uno a uno (1 numerador con 1 denominador). 4) En periódico mixto restar TODA la parte no periódica. 5) Calcular la raíz/potencia final.',
+    title: 'HOJA DE REGLAS, 8 CONCEPTOS EN CRIOLLO Y "TECHITOS" · DICIEMBRE 2026',
+    sub: 'Todo lo necesario para empezar desde cero y tener a mano mientras resolvés ejercicios (Ejes 1, 2 y 3)',
+    modelHTML: '<b>📌 Las 5 Reglas de Oro de la Profe:</b> 1) Dibujar <b>arcos ("techitos")</b> en + y − de afuera y resolver primero lo que está bajo cada techo. 2) Mostrar procedimientos (invertir división, pasos de potencias). 3) Simplificar <b>uno a uno</b> (1 numerador con 1 denominador). 4) En periódico mixto restar TODA la parte no periódica. 5) Calcular la raíz/potencia final.',
     blocks: [
       {
-        sec: 'Eje 1 · Estadística y Probabilidad',
+        sec: 'Paso 0 · Los 8 Conceptos Clave en Criollo',
         items: [
-          { code: '•', txt: '<b>Población (N) vs Muestra (n):</b> Muestra debe ser representativa (sin sesgo). <b>Variables:</b> Cualitativa (categorías) · Cuantitativa Discreta (enteros) · Continua (mediciones/decimales).', lines: 0 },
-          { code: '•', txt: '<b>Frecuencias:</b> <span class="math">f<sub>r</sub> = f / n</span> (suma 1) · <span class="math">F% = f<sub>r</sub> · 100</span> (suma 100%) · <b>Ángulo torta:</b> <span class="math">f<sub>r</sub> · 360°</span>. <b>Moda:</b> más repetido · <b>Mediana:</b> centro ordenado · <b>Media:</b> suma / n.', lines: 0 }
+          { code: '1)', txt: '<b>Números Racionales (Q):</b> Todos los que se escriben como fracción (enteros 3=3/1, fracciones 2/5, decimales exactos o periódicos). Arriba = <b>numerador</b>; abajo = <b>denominador</b> (nunca 0).', lines: 0 },
+          { code: '2)', txt: '<b>Simplificar e Irreducible:</b> Dividir arriba y abajo por el mismo número sin cambiar cuánto vale (ej. 6/9 ÷3 = <b>2/3</b>, ya irreducible).', lines: 0 },
+          { code: '3)', txt: '<b>Equivalentes y Común Denominador:</b> Distintos números, misma cantidad (1/2 = 2/4 = 3/6). Para sumar/restar necesitan el mismo denominador.', lines: 0 },
+          { code: '4)', txt: '<b>El "Arquito" en Decimales:</b> Exacto (0,75 = 75/100) · Periódico puro (0,3̂ = 3/9) · Periódico mixto (0,93̂ = (93−9)/90 = 14/15).', lines: 0 },
+          { code: '5)', txt: '<b>Simplificar "UNO A UNO" al multiplicar:</b> Tachar 1 número de arriba con 1 solo número de abajo (del mismo lado o cruzados).', lines: 0 },
+          { code: '6)', txt: '<b>Potencia, Exponente Negativo y Raíz:</b> (2/3)² = 4/9 · Exponente negativo <b>da vuelta</b> la fracción: (3/2)⁻¹ = 2/3 · √(4/9) = 2/3.', lines: 0 },
+          { code: '7)', txt: '<b>Ecuación y Conjunto Solución (S):</b> Despejar x dejándola sola. Única (S={3}) · Imposible (0=38 ⇒ <b>S=∅</b>) · Siempre cierta (0=0 ⇒ <b>S=Q</b>).', lines: 0 },
+          { code: '8)', txt: '<b>Función Lineal (y = m·x + b):</b> <b>m</b> = pendiente (sube si m&gt;0, baja si m&lt;0) · <b>b</b> = corte con eje Y · <b>Raíz X₀ = −b/m</b> (corte con eje X).', lines: 0 }
         ]
       },
       {
-        sec: 'Eje 2 · Números Racionales (Q), Signos, Decimales y Propiedades',
+        sec: 'Cómo Dibujar los Arcos ("Techitos") de Separación en Términos',
         items: [
-          { code: '•', txt: '<b>Regla de Signos (· y :):</b> Iguales da <b>+</b> (+·+=+ , −·−=+) &nbsp;|&nbsp; Distintos da <b>−</b> (+·−=− , −·+=−).', lines: 0 },
-          { code: '•', txt: '<b>Pasaje Decimal → Fracción:</b> Exacto: <span class="math">0,75 = 75/100 = 3/4</span> · Periódico puro: <span class="math">0,<span class="per">3</span> = 3/9 = 1/3</span> · Periódico mixto: <span class="math">0,9<span class="per">3</span> = (93−9)/90 = 14/15</span>.', lines: 0 },
-          { code: '•', txt: '<b>Potencias y Raíces:</b> Exponente negativo <b>da vuelta</b> la fracción: <span class="math">(3/2)⁻¹ = 2/3</span> · Igual base multiplicando: <b>suma exponentes</b> · Dividiendo: <b>resta exponentes</b> · Potencia de potencia: <b>multiplica</b>.', lines: 0 },
-          { code: '•', txt: '<b>Notación Científica:</b> <span class="math">a · 10ⁿ</span> con <span class="math">1 ≤ a &lt; 10</span> (ej. <span class="math">45.000.000 = 4,5·10⁷</span> · <span class="math">0,00032 = 3,2·10⁻⁴</span>).', lines: 0 }
+          { code: '✂', txt: '<b>Regla clave:</b> Los techitos van desde el principio hasta el <b>+ o − de afuera</b>, y de ahí al siguiente + o −. <b>Se resuelve primero lo que está debajo de cada techo</b> (multiplicaciones, divisiones, potencias y raíces) y recién al final se suma o resta.', lines: 0, techitos: true }
         ]
       },
       {
-        sec: 'Eje 3 · Ecuaciones en Q y Función Lineal',
+        sec: 'Fórmulas Rápidas · Eje 1 (Estadística), Eje 2 (Signos y Not. Cient.) y Eje 3 (Funciones)',
         items: [
-          { code: '•', txt: '<b>Despejar x y Soluciones:</b> Pasa con operación contraria. <b>Única:</b> <span class="math">S={8}</span> · <b>Sin solución:</b> <span class="math">0=5 ⇒ S=∅</span> · <b>Infinitas:</b> <span class="math">0=0 ⇒ S=Q</span>.', lines: 0 },
-          { code: '•', txt: '<b>Función (Existencia y Unicidad):</b> Todo x tiene salida (Existencia) y <b>una sola</b> (Unicidad).', lines: 0 },
-          { code: '•', txt: '<b>Recta <span class="math">y = m·x + b</span>:</b> <b>m</b> = pendiente (m&gt;0 sube, m&lt;0 baja) · <b>b</b> = ordenada al origen (eje Y) · <b>Raíz:</b> <span class="math">X₀ = −b/m</span> (eje X).', lines: 0 }
+          { code: '•', txt: '<b>Eje 1 Estadística:</b> <b>Moda</b> = más repetido · <b>Mediana</b> = centro ordenado (par: promedio de los 2 del medio) · <b>Media</b> = suma/n · <b>f<sub>r</sub>=f/n</b> · <b>F%=f<sub>r</sub>·100</b> · <b>Ángulo torta = f<sub>r</sub>·360°</b>.', lines: 0 },
+          { code: '•', txt: '<b>Eje 2 Signos y Not. Cient.:</b> Signos iguales = <b>+</b>, distintos = <b>−</b> · <b>Not. Científica:</b> a·10ⁿ con 1 ≤ a &lt; 10 (45.000.000 = 4,5·10⁷ · 0,00032 = 3,2·10⁻⁴).', lines: 0 },
+          { code: '•', txt: '<b>Eje 3 Función:</b> Debe cumplir <b>Existencia</b> (todos tienen salida) y <b>Unicidad</b> (una sola salida por cada x).', lines: 0 }
         ]
       }
     ],
     sols: [
-      ['Tip', 'Tené esta hoja a mano mientras practicás los ejercicios de Nivel 0 y los Ejes 1, 2 y 3.']
+      ['Tip', 'Llevá esta hoja impresa para repasar los 8 conceptos, los techitos y todas las fórmulas antes de rendir en diciembre.']
     ]
   },
   nivel0: {
@@ -2584,11 +2590,11 @@ const PRINT_LEVELS = {
   },
   basico: {
     title: 'GUÍA PRÁCTICA · NIVEL 1: BÁSICO (DESDE CERO)',
-    sub: 'Calentamiento OPCIONAL de signos con Enteros (NO se evalúa suelto mañana) + Bases de Q, Ecuaciones simples y Función Lineal',
+    sub: 'Calentamiento OPCIONAL de signos con Enteros + Bases de Q, Ecuaciones simples y Función Lineal',
     modelHTML: '<b>👀 Ejemplo Modelo Resuelto:</b> <b>Q:</b> <span class="math">0,<span class="per">6</span> + <span class="frac"><span class="num">1</span><span class="den">3</span></span>·<span class="frac"><span class="num">3</span><span class="den">2</span></span> = <span class="frac"><span class="num">2</span><span class="den">3</span></span> + <span class="frac"><span class="num">1</span><span class="den">2</span></span> = <span class="frac"><span class="num">4+3</span><span class="den">6</span></span> = <b><span class="frac"><span class="num">7</span><span class="den">6</span></span></b></span> &nbsp;|&nbsp; <b>Ecuación:</b> <span class="math">x − <span class="frac"><span class="num">1</span><span class="den">4</span></span> = <span class="frac"><span class="num">3</span><span class="den">4</span></span> ⇒ x = <span class="frac"><span class="num">3</span><span class="den">4</span></span> + <span class="frac"><span class="num">1</span><span class="den">4</span></span> = <b>1</b></span>.',
     blocks: [
       {
-        sec: 'Bloque 0 · Calentamiento OPCIONAL de signos con Enteros (Z) — (NO se evalúa suelto mañana)',
+        sec: 'Bloque 0 · Calentamiento OPCIONAL de signos con Enteros (Z)',
         items: [
           { code: '0.1)', txt: 'Completá: a) Opuesto de 7 = _____ &nbsp;|&nbsp; b) Opuesto de −15 = _____ &nbsp;|&nbsp; c) Número cuyo <b>anterior</b> es −11 = _____ <i>(x − 1 = −11)</i>.', lines: 1 },
           { code: '0.2)', txt: '<b>Problema (Hoja 3 corregido):</b> Le debo $1.700 a mi mamá y tengo ahorrados $850. Plantear con enteros y calcular mi saldo.', lines: 2 },
@@ -2729,6 +2735,25 @@ const PRINT_LEVELS = {
   }
 };
 
+function makePrintTechitosSVG() {
+  return `<svg width="100%" height="84" viewBox="0 0 640 84" style="max-width:620px;display:block;margin:6px auto 2px;background:#f8fafc;border:1px solid #cbd5e1;border-radius:6px;">
+    <path d="M 30 46 Q 92 8 154 46" fill="none" stroke="#0284c7" stroke-width="2.4"/>
+    <text x="92" y="21" font-size="10" font-weight="bold" fill="#0369a1" text-anchor="middle">Techo 1 (resolver primero)</text>
+    <path d="M 205 46 Q 272 8 339 46" fill="none" stroke="#0f766e" stroke-width="2.4"/>
+    <text x="272" y="21" font-size="10" font-weight="bold" fill="#0f766e" text-anchor="middle">Techo 2 (resolver primero)</text>
+    <path d="M 388 46 Q 438 8 488 46" fill="none" stroke="#7c3aed" stroke-width="2.4"/>
+    <text x="438" y="21" font-size="10" font-weight="bold" fill="#6d28d9" text-anchor="middle">Techo 3</text>
+    <text x="92" y="65" font-size="15" font-weight="bold" fill="#0f172a" text-anchor="middle">3 · 4</text>
+    <text x="179" y="65" font-size="16" font-weight="bold" fill="#b45309" text-anchor="middle">+</text>
+    <text x="272" y="65" font-size="15" font-weight="bold" fill="#0f172a" text-anchor="middle">10 : 2</text>
+    <text x="363" y="65" font-size="16" font-weight="bold" fill="#b45309" text-anchor="middle">−</text>
+    <text x="438" y="65" font-size="15" font-weight="bold" fill="#0f172a" text-anchor="middle">1</text>
+    <text x="555" y="65" font-size="13" font-weight="bold" fill="#0f172a" text-anchor="middle">= 12 + 5 − 1 = 16</text>
+    <line x1="179" y1="34" x2="179" y2="48" stroke="#d97706" stroke-width="1.5" stroke-dasharray="3,2"/>
+    <line x1="363" y1="34" x2="363" y2="48" stroke="#d97706" stroke-width="1.5" stroke-dasharray="3,2"/>
+  </svg>`;
+}
+
 function makePrintChartsSVG() {
   const bar = `<svg width="230" height="150" viewBox="0 0 230 150" style="border:1px solid #94a3b8;background:#fff;">
     <text x="115" y="14" font-size="9" font-weight="bold" fill="#0f172a" text-anchor="middle">Gráfico de Barras (completar)</text>
@@ -2782,7 +2807,7 @@ function buildPrintSheet(lvlKey) {
     const d = PRINT_LEVELS[k];
     html += `<div class="${idx > 0 ? 'ps-lvl-break' : ''}">
       <div class="ps-banner">
-        <div style="font-size:7.8pt;font-weight:700;color:#1e3a8a;">MATEMÁTICA 3° AÑO (3° 3°) · COMPENSACIÓN 2° CUATRIMESTRE 2026</div>
+        <div style="font-size:7.8pt;font-weight:700;color:#1e3a8a;">MATEMÁTICA 3° AÑO (3° 3°) · INTENSIFICACIÓN DICIEMBRE 2026</div>
         <h2>${d.title}</h2>
         <p>${d.sub}</p>
       </div>
@@ -2805,6 +2830,8 @@ function buildPrintSheet(lvlKey) {
           </div></div>`;
         } else if (it.charts) {
           html += `<div class="ps-ex"><div><strong>${it.code}</strong> ${it.txt}</div>${makePrintChartsSVG()}</div>`;
+        } else if (it.techitos) {
+          html += `<div class="ps-ex"><div><strong>${it.code}</strong> ${it.txt}</div>${makePrintTechitosSVG()}</div>`;
         } else {
           html += `<div class="ps-ex"><div class="ps-ex-body"><div><strong>${it.code}</strong> ${it.txt}</div>${linesHTML}</div></div>`;
         }
