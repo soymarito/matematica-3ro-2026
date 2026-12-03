@@ -527,11 +527,13 @@
         <button class="mode-btn" id="mode-dic" onclick="setInstanceMode('dic')">📘 Extra Diciembre (Estadística + Not. Cient.)</button>
         <button class="mode-btn" id="mode-todo" onclick="setInstanceMode('todo')">📚 Todo (Diciembre · 5 Temas)</button>
         <button class="mode-btn" onclick="printWorksheet('nivel0')" style="border-color: rgba(52,211,153,.5); color:#a7f3d0;">🖨️ Imprimir Guía Nivel 0 (A4)</button>
+        <button class="mode-btn" onclick="printWorksheet('reglas')" style="border-color: rgba(56,189,248,.5); color:#bae6fd;">📜 Imprimir Reglas (A4)</button>
       </div>
       <span class="mode-hint" id="modeHint">Modo activo: Enfoque exclusivo en Q + Ecuaciones + Función Lineal</span>
     </div>
     <div class="tabs">
       <button class="tab-btn active" data-tab="cero" onclick="openTab('cero')">🟢 Desde Cero (Básico)</button>
+      <button class="tab-btn" data-tab="ejes" onclick="openTab('ejes')">🎯 Mini-Eval por Eje (1·2·3)</button>
       <button class="tab-btn" data-tab="teoria" onclick="openTab('teoria')">🧭 Guía y Reglas</button>
       <button class="tab-btn" data-tab="taller-q" onclick="openTab('taller-q')">🧮 Taller Q y Propiedades</button>
       <button class="tab-btn" data-tab="ecuaciones" onclick="openTab('ecuaciones')">⚖️ Taller Ecuaciones en Q</button>
@@ -585,6 +587,24 @@
       </div>
       <div id="mat-memotest-stage"></div>
     </div>
+  </section>
+
+  <!-- ================= TAB EJES: MINI-EVALUACIONES SEPARADAS EJE 1, 2 Y 3 ================= -->
+  <section id="tab-ejes" class="tab-panel">
+    <div class="card" style="border-color:rgba(56,189,248,0.45);">
+      <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:10px;">
+        <div>
+          <h2 style="margin:0;">🎯 Mini-Evaluaciones Separadas por Eje (Programa Oficial)</h2>
+          <p style="margin:4px 0 0;color:#cbd5e1;font-size:0.9rem;">Elegí un eje por vez: leé su explicación en criollo, hacé la mini-evaluación interactiva o imprimila en A4 para practicar en papel.</p>
+        </div>
+      </div>
+      <div style="display:flex;gap:8px;flex-wrap:wrap;">
+        <button type="button" class="btn sm" data-ejesel="eje1">📊 Eje 1: Estadística y Probabilidad</button>
+        <button type="button" class="btn sec sm" data-ejesel="eje2">🔢 Eje 2: Conjuntos Numéricos (Q)</button>
+        <button type="button" class="btn sec sm" data-ejesel="eje3">📈 Eje 3: Ecuaciones y Función Lineal</button>
+      </div>
+    </div>
+    <div id="ejes-stage"></div>
   </section>
 
   <!-- ================= TAB 1: TEORIA PASO A PASO ================= -->
@@ -2412,6 +2432,40 @@ function toggleFCMaster(idx) {
 
 // ==================== IMPRESION A4 POR NIVELES ====================
 const PRINT_LEVELS = {
+  reglas: {
+    title: 'HOJA DE REGLAS Y FÓRMULAS CLAVE · MATEMÁTICA 3° AÑO',
+    sub: 'Resumen oficial para repasar antes de la mesa: Eje 1 (Estadística), Eje 2 (Q y Propiedades) y Eje 3 (Ecuaciones y Lineal)',
+    modelHTML: '<b>📌 Las 5 Reglas de Oro de la Profe:</b> 1) Dibujar arcos de términos en + y − de afuera. 2) Mostrar procedimientos (invertir división, pasos de potencias). 3) Simplificar uno a uno (1 numerador con 1 denominador). 4) En periódico mixto restar TODA la parte no periódica. 5) Calcular la raíz/potencia final.',
+    blocks: [
+      {
+        sec: 'Eje 1 · Estadística y Probabilidad',
+        items: [
+          { code: '•', txt: '<b>Población (N) vs Muestra (n):</b> Muestra debe ser representativa (sin sesgo). <b>Variables:</b> Cualitativa (categorías) · Cuantitativa Discreta (enteros) · Continua (mediciones/decimales).', lines: 0 },
+          { code: '•', txt: '<b>Frecuencias:</b> <span class="math">f<sub>r</sub> = f / n</span> (suma 1) · <span class="math">F% = f<sub>r</sub> · 100</span> (suma 100%) · <b>Ángulo torta:</b> <span class="math">f<sub>r</sub> · 360°</span>. <b>Moda:</b> más repetido · <b>Mediana:</b> centro ordenado · <b>Media:</b> suma / n.', lines: 0 }
+        ]
+      },
+      {
+        sec: 'Eje 2 · Números Racionales (Q), Signos, Decimales y Propiedades',
+        items: [
+          { code: '•', txt: '<b>Regla de Signos (· y :):</b> Iguales da <b>+</b> (+·+=+ , −·−=+) &nbsp;|&nbsp; Distintos da <b>−</b> (+·−=− , −·+=−).', lines: 0 },
+          { code: '•', txt: '<b>Pasaje Decimal → Fracción:</b> Exacto: <span class="math">0,75 = 75/100 = 3/4</span> · Periódico puro: <span class="math">0,<span class="per">3</span> = 3/9 = 1/3</span> · Periódico mixto: <span class="math">0,9<span class="per">3</span> = (93−9)/90 = 14/15</span>.', lines: 0 },
+          { code: '•', txt: '<b>Potencias y Raíces:</b> Exponente negativo <b>da vuelta</b> la fracción: <span class="math">(3/2)⁻¹ = 2/3</span> · Igual base multiplicando: <b>suma exponentes</b> · Dividiendo: <b>resta exponentes</b> · Potencia de potencia: <b>multiplica</b>.', lines: 0 },
+          { code: '•', txt: '<b>Notación Científica:</b> <span class="math">a · 10ⁿ</span> con <span class="math">1 ≤ a &lt; 10</span> (ej. <span class="math">45.000.000 = 4,5·10⁷</span> · <span class="math">0,00032 = 3,2·10⁻⁴</span>).', lines: 0 }
+        ]
+      },
+      {
+        sec: 'Eje 3 · Ecuaciones en Q y Función Lineal',
+        items: [
+          { code: '•', txt: '<b>Despejar x y Soluciones:</b> Pasa con operación contraria. <b>Única:</b> <span class="math">S={8}</span> · <b>Sin solución:</b> <span class="math">0=5 ⇒ S=∅</span> · <b>Infinitas:</b> <span class="math">0=0 ⇒ S=Q</span>.', lines: 0 },
+          { code: '•', txt: '<b>Función (Existencia y Unicidad):</b> Todo x tiene salida (Existencia) y <b>una sola</b> (Unicidad).', lines: 0 },
+          { code: '•', txt: '<b>Recta <span class="math">y = m·x + b</span>:</b> <b>m</b> = pendiente (m&gt;0 sube, m&lt;0 baja) · <b>b</b> = ordenada al origen (eje Y) · <b>Raíz:</b> <span class="math">X₀ = −b/m</span> (eje X).', lines: 0 }
+        ]
+      }
+    ],
+    sols: [
+      ['Tip', 'Tené esta hoja a mano mientras practicás los ejercicios de Nivel 0 y los Ejes 1, 2 y 3.']
+    ]
+  },
   nivel0: {
     title: 'GUÍA NIVEL 0 · DESDE CERO (EJERCICIOS DE 1 SOLO PASO)',
     sub: 'Para agarrar confianza paso a paso antes de las cuentas combinadas largas',
@@ -2444,6 +2498,87 @@ const PRINT_LEVELS = {
       ['2.1', 'a) 12 + 5 − 1 = 16 · b) 20 − 12 + 2 = 10'],
       ['2.2', 'a) +12 · b) −4 · c) −10 · d) +3'],
       ['3.1', 'a) x=7 · b) x=13 · c) x=5 · d) x=12']
+    ]
+  },
+  eje1: {
+    title: 'MINI-EVALUACIÓN · EJE 1: ESTADÍSTICA Y PROBABILIDAD',
+    sub: 'Población, Muestra, Variables, Tabla de Frecuencias, Gráficos y Media / Mediana / Moda',
+    modelHTML: '<b>📘 Recordá:</b> <b>Moda (Mo):</b> el que más se repite | <b>Mediana (Me):</b> dato del medio ordenado | <b>Media (X̄):</b> suma / total (n) | <b>f<sub>r</sub> = f / n</b> (suma 1) | <b>F% = f<sub>r</sub>·100</b> | <b>Ángulo torta = f<sub>r</sub>·360°</b>.',
+    blocks: [
+      {
+        sec: 'Bloque A · Conceptos y Variables (3 pts)',
+        items: [
+          { code: '1)', txt: 'Clasificá las variables en <b>Cualitativa</b>, <b>Cuantitativa Discreta</b> o <b>Cuantitativa Continua</b>:<br>a) Color de buzo favorito: _________ &nbsp; b) Cantidad de hermanos: _________ &nbsp; c) Estatura en metros: _________', lines: 1 },
+          { code: '2)', txt: '¿Por qué encuestar solo a los alumnos de 2° año sobre la altura promedio de toda una secundaria NO es una muestra representativa?', lines: 2 }
+        ]
+      },
+      {
+        sec: 'Bloque B · Tabla de Frecuencias y Tendencia Central (7 pts)',
+        items: [
+          { code: '3)', txt: 'Notas de 10 alumnos en un TP: <b>6, 8, 7, 8, 9, 6, 8, 5, 10, 8</b>.<br>Calculá: <b>Media (X̄)</b> = _____ &nbsp;|&nbsp; <b>Mediana (Me)</b> = _____ &nbsp;|&nbsp; <b>Moda (Mo)</b> = _____', lines: 3 },
+          { code: '4)', txt: 'En una encuesta a <b>n = 20</b> chicos, <b>5</b> eligieron Fútbol. Calculá: <b>f<sub>r</sub></b> = _____ &nbsp;|&nbsp; <b>F%</b> = _____ &nbsp;|&nbsp; <b>Ángulo para gráfico circular</b> = _____°', lines: 2 }
+        ]
+      }
+    ],
+    sols: [
+      ['1', 'a) Cualitativa · b) Cuantitativa Discreta · c) Cuantitativa Continua'],
+      ['2', 'Porque los chicos de 2° año suelen ser más bajos que los de 5°/6°: sesga la muestra.'],
+      ['3', 'Suma=75 ⇒ Media=7,5 · Ordenados (5,6,6,7,8,8,8,8,9,10) ⇒ Me=8 · Mo=8'],
+      ['4', 'fr = 5/20 = 0,25 · F% = 25% · Ángulo = 0,25 · 360° = 90°']
+    ]
+  },
+  eje2: {
+    title: 'MINI-EVALUACIÓN · EJE 2: CONJUNTOS NUMÉRICOS (Q Y NOT. CIENTÍFICA)',
+    sub: 'Pasaje decimal → fracción, Operaciones combinadas en Q, Propiedades de Potencia/Raíz y Notación Científica',
+    modelHTML: '<b>📘 Recordá:</b> <b>Periódico mixto:</b> restar TODA la parte no periódica (0,93̂ = (93−9)/90 = 14/15) | <b>Exponente negativo:</b> invierte la fracción | <b>Notación Científica:</b> a · 10<sup>n</sup> con 1 ≤ a &lt; 10.',
+    blocks: [
+      {
+        sec: 'Bloque A · Pasaje a Fracción y Propiedades (5 pts)',
+        items: [
+          { code: '1)', txt: 'Pasá a fracción irreducible: &nbsp; a) 0,75 = _____ &nbsp;&nbsp; b) <span class="math">0,<span class="per">6</span></span> = _____ &nbsp;&nbsp; c) <span class="math">0,9<span class="per">3</span></span> = _____', lines: 2 },
+          { code: '2)', txt: 'Aplicá propiedades paso a paso: &nbsp; a) <span class="math">[(2/3)<sup>−2</sup>]<sup>2</sup> · (2/3)<sup>5</sup> =</span> &nbsp;&nbsp;&nbsp;&nbsp; b) <span class="math">(−3/4)<sup>−1</sup> =</span>', lines: 3 }
+        ]
+      },
+      {
+        sec: 'Bloque B · Combinada en Q y Notación Científica (5 pts)',
+        items: [
+          { code: '3)', txt: 'Separá en términos con arcos y resolvé: &nbsp; <span class="math">0,<span class="per">3</span> + (1 − 1/2)<sup>2</sup> : 3/4 =</span>', lines: 3 },
+          { code: '4)', txt: 'Escribí en Notación Científica: &nbsp; a) 45.000.000 = _____________ &nbsp;&nbsp; b) 0,00032 = _____________', lines: 1 }
+        ]
+      }
+    ],
+    sols: [
+      ['1', 'a) 3/4 · b) 2/3 · c) (93−9)/90 = 84/90 = 14/15'],
+      ['2', 'a) (2/3)⁻⁴·(2/3)⁵ = (2/3)¹ = 2/3 · b) −4/3'],
+      ['3', '1/3 + (1/4)·(4/3) = 1/3 + 1/3 = 2/3'],
+      ['4', 'a) 4,5 · 10⁷ · b) 3,2 · 10⁻⁴']
+    ]
+  },
+  eje3: {
+    title: 'MINI-EVALUACIÓN · EJE 3: ECUACIONES EN Q Y FUNCIÓN LINEAL',
+    sub: 'Despejes en Q, Conjunto Solución (S), Existencia/Unicidad, Recta y = mx + b, Pendiente, Ordenada y Raíz',
+    modelHTML: '<b>📘 Recordá:</b> <b>0·x = 0 ⇒ S = Q</b> (infinitas) · <b>0·x = k ⇒ S = ∅</b> (sin solución) | <b>y = m·x + b:</b> m = pendiente, b = corte con eje Y, raíz <b>X₀ = −b/m</b>.',
+    blocks: [
+      {
+        sec: 'Bloque A · Ecuaciones en Q (5 pts)',
+        items: [
+          { code: '1)', txt: 'Resolvé y escribí el Conjunto Solución (S): &nbsp; a) <span class="math"><span class="frac"><span class="num">2x − 1</span><span class="den">3</span></span> = <span class="frac"><span class="num">x + 2</span><span class="den">2</span></span></span> &nbsp;&nbsp;&nbsp;&nbsp; b) <span class="math">2(x + 1) = 2x + 5</span>', lines: 4 },
+          { code: '2)', txt: '<b>Problema:</b> La mitad de un número, aumentada en 3, es igual a 11. ¿Cuál es el número?', lines: 2 }
+        ]
+      },
+      {
+        sec: 'Bloque B · Función Lineal y Existencia/Unicidad (5 pts)',
+        items: [
+          { code: '3)', txt: 'Despejá <b>y</b> de <b>2x + y = 4</b>, indicá <b>m</b>, <b>b</b>, si crece o decrece, raíz <b>X₀</b> y graficá.', lines: 2, grid: true },
+          { code: '4)', txt: '¿Es función R = {(1;5), (1;7), (2;8)}? Explicá usando Existencia y Unicidad.', lines: 2 }
+        ]
+      }
+    ],
+    sols: [
+      ['1', 'a) 2(2x−1)=3(x+2) ⇒ 4x−2=3x+6 ⇒ x=8, S={8} · b) 2x+2=2x+5 ⇒ 0=3 ⇒ S=∅'],
+      ['2', 'x/2 + 3 = 11 ⇒ x/2 = 8 ⇒ x = 16'],
+      ['3', 'y = −2x + 4 · m = −2 (decreciente) · b = 4 · X₀ = −4/(−2) = 2'],
+      ['4', 'NO es función: falla Unicidad porque al 1 le corresponden dos valores distintos (5 y 7).']
     ]
   },
   basico: {
@@ -3125,7 +3260,121 @@ function initMatOralModule() {
   });
 }
 
+// ==================== MINI-EVALUACIONES POR EJE (1, 2 Y 3) ====================
+function initEjesModule() {
+  const EJES = {
+    eje1: {
+      title: '📊 Eje 1: Estadística y Probabilidad',
+      explain: [
+        '<strong>Población (N) vs. Muestra (n):</strong> La población es el total; la muestra es una parte representativa.',
+        '<strong>Variables:</strong> <em>Cualitativa</em> (palabras/categorías), <em>Cuantitativa Discreta</em> (números enteros: hermanos, goles) y <em>Continua</em> (decimales/mediciones: peso, altura).',
+        '<strong>Frecuencias:</strong> <code>f</code> = cantidad de veces · <code>f_r = f / n</code> (suman 1) · <code>F% = f_r · 100</code> · <code>Ángulo torta = f_r · 360°</code>.',
+        '<strong>Tendencia Central:</strong> <strong>Moda</strong> = el que más se repite · <strong>Mediana</strong> = el del medio (ordenados) · <strong>Media</strong> = suma ÷ total.'
+      ],
+      qs: [
+        { q: 'La altura de los alumnos de 3° año (ej. 1,68 m) es una variable:', opts: ['Cualitativa', 'Cuantitativa Discreta', 'Cuantitativa Continua', 'Frecuencia absoluta'], ans: 2, exp: 'La altura puede tomar cualquier valor decimal dentro de un intervalo: es Cuantitativa Continua.' },
+        { q: 'Para saber la edad promedio de todo un colegio, preguntar solo a los profesores es una muestra:', opts: ['Representativa', 'NO representativa (sesgada)', 'Igual a la población', 'Cuantitativa discreta'], ans: 1, exp: 'Los profesores tienen edades muy distintas a los alumnos: la muestra queda sesgada.' },
+        { q: 'En la lista ordenada: 5, 6, 7, 8, 8, 9, 10, ¿cuánto valen la Mediana (Me) y la Moda (Mo)?', opts: ['Me = 7 y Mo = 9', 'Me = 8 y Mo = 8', 'Me = 7,5 y Mo = 10', 'Me = 6 y Mo = 5'], ans: 1, exp: 'Hay 7 datos: el del medio (4° lugar) es 8, y el que más se repite también es 8.' },
+        { q: 'Si sobre n = 20 encuestados, 5 eligieron Fútbol, ¿cuál es la frecuencia relativa (f_r) y el porcentaje (F%)?', opts: ['f_r = 0,25 y 25%', 'f_r = 0,50 y 50%', 'f_r = 0,20 y 20%', 'f_r = 5 y 5%'], ans: 0, exp: 'f_r = 5 / 20 = 0,25; multiplicado por 100 da 25%.' },
+        { q: '¿Qué ángulo central le corresponde en un gráfico circular (de torta) a un sector del 25% (f_r = 0,25)?', opts: ['45°', '90°', '180°', '25°'], ans: 1, exp: 'Ángulo = f_r · 360° = 0,25 · 360° = 90°.' },
+        { q: 'En una tabla de frecuencias, ¿cuánto debe dar la suma de todas las frecuencias relativas (f_r)?', opts: ['0', '1', '100', '360'], ans: 1, exp: 'La suma de f_r siempre es 1 (y la de F% siempre es 100%).' }
+      ]
+    },
+    eje2: {
+      title: '🔢 Eje 2: Conjuntos Numéricos (Q, Propiedades y Not. Científica)',
+      explain: [
+        '<strong>Decimales → Fracción:</strong> <em>Exacto</em> = 10, 100 abajo · <em>Periódico puro</em> = tantos 9 como cifras bajo el arco · <em>Periódico mixto</em> = restar TODA la parte no periódica, y abajo 9 (con arco) + 0 (decimales sin arco).',
+        '<strong>Reglas clave en Q:</strong> Arcos de términos en + y − de afuera · En multiplicación se simplifica <strong>1 numerador con 1 denominador</strong> · La división se da vuelta.',
+        '<strong>Potencia y Raíz:</strong> Exponente negativo <strong>invierte la fracción</strong>: <code>(3/2)⁻¹ = 2/3</code>. Producto de igual base suma exponentes.',
+        '<strong>Notación Científica:</strong> Número entre 1 y 9,99... multiplicado por <code>10ⁿ</code> (ej. <code>4.500 = 4,5 · 10³</code>).'
+      ],
+      qs: [
+        { q: '¿Cuál es la fracción irreducible de 0,93̂ (periódico mixto)?', opts: ['93/90', '93/99', '(93−9)/90 = 14/15', '9/90'], ans: 2, exp: 'Se resta toda la parte no periódica (9): (93 − 9)/90 = 84/90 = 14/15.' },
+        { q: '¿Cuánto da (−3/4)⁻¹?', opts: ['−3/4', '4/3', '−4/3', '3/4'], ans: 2, exp: 'El exponente −1 da vuelta la fracción manteniendo su signo negativo: −4/3.' },
+        { q: 'Al simplificar [(2/3)⁻²]² · (2/3)⁵ usando propiedades, ¿qué queda?', opts: ['(2/3)⁻¹', '(2/3)¹ = 2/3', '(2/3)⁹', '1'], ans: 1, exp: 'Potencia de potencia multiplica (−2·2 = −4); luego −4 + 5 = 1 ⇒ 2/3.' },
+        { q: 'Al simplificar (15/8) · (4/5) "uno a uno", ¿cuál es el resultado?', opts: ['3/2', '15/2', '3/8', '1/2'], ans: 0, exp: '15 y 5 se dividen por 5 (quedan 3 y 1); 4 y 8 se dividen por 4 (quedan 1 y 2) ⇒ 3/2.' },
+        { q: '¿Cómo se escribe 0,00032 en Notación Científica?', opts: ['32 · 10⁻⁵', '3,2 · 10⁻⁴', '3,2 · 10⁴', '0,32 · 10⁻³'], ans: 1, exp: 'La coma corre 4 lugares a la derecha para quedar entre 1 y 10: 3,2 · 10⁻⁴.' },
+        { q: '¿Cuánto da −3⁻² (sin paréntesis)?', opts: ['+1/9', '−1/9', '−9', '+9'], ans: 1, exp: 'Sin paréntesis, el signo menos queda afuera: −(3⁻²) = −1/9.' }
+      ]
+    },
+    eje3: {
+      title: '📈 Eje 3: Ecuaciones en Q y Función Lineal',
+      explain: [
+        '<strong>Ecuaciones en Q:</strong> Despejar <code>x</code> pasando con la operación contraria. Si tenés <code>(2x−1)/3 = (x+2)/2</code>, multiplicás cruzado.',
+        '<strong>3 Tipos de Solución (S):</strong> Única (<code>S = {8}</code>) · Sin solución si queda falso (<code>0 = 3 ⇒ S = ∅</code>) · Infinitas si queda siempre cierto (<code>0 = 0 ⇒ S = Q</code>).',
+        '<strong>Función (Existencia y Unicidad):</strong> Todos los elementos de salida tienen imagen (Existencia) y <strong>una sola</strong> (Unicidad: no salen 2 flechas del mismo x).',
+        '<strong>Recta y = m·x + b:</strong> <code>m</code> es la pendiente (sube si m&gt;0, baja si m&lt;0) · <code>b</code> donde corta al eje Y · Raíz <code>X₀ = −b/m</code> donde corta al eje X.'
+      ],
+      qs: [
+        { q: 'Si al resolver una ecuación llegás a 0·x = 5 (o 0 = 5), ¿cuál es el Conjunto Solución?', opts: ['S = {5}', 'S = {0}', 'S = ∅ (sin solución)', 'S = Q (infinitas)'], ans: 2, exp: 'Ningún número multiplicado por 0 da 5: es imposible, por eso S = ∅.' },
+        { q: '¿Cuál es la solución de (2x − 1)/3 = (x + 2)/2?', opts: ['x = 2', 'x = 8', 'x = 4', 'x = −8'], ans: 1, exp: 'Multiplicando cruzado: 2(2x−1) = 3(x+2) ⇒ 4x − 2 = 3x + 6 ⇒ x = 8.' },
+        { q: 'En la función lineal y = −2x + 4, ¿cuánto valen la pendiente (m), la ordenada (b) y cómo es la recta?', opts: ['m = 4, b = −2, creciente', 'm = −2, b = 4, decreciente', 'm = 2, b = 4, creciente', 'm = −2, b = −4, decreciente'], ans: 1, exp: 'm = −2 (negativa ⇒ decreciente) y b = 4 (corta al eje Y en 4).' },
+        { q: 'Para la misma recta y = −2x + 4, ¿cuál es la raíz X₀ (corte con el eje X)?', opts: ['X₀ = −2', 'X₀ = 2', 'X₀ = 4', 'X₀ = 0,5'], ans: 1, exp: 'X₀ = −b/m = −4 / (−2) = 2.' },
+        { q: 'Si despejás "y" de 2x + y = 4, queda:', opts: ['y = 2x + 4', 'y = −2x + 4', 'y = 2x − 4', 'y = −x + 2'], ans: 1, exp: 'El +2x pasa restando al otro lado: y = −2x + 4.' },
+        { q: 'La relación R = {(1;5), (1;7), (2;8)} ¿es función?', opts: ['Sí, porque tiene 3 pares', 'No, falla Unicidad (al 1 le corresponden dos valores)', 'Sí, porque 5, 7 y 8 son distintos', 'No, falla Existencia en B'], ans: 1, exp: 'Del valor x = 1 salen dos flechas (hacia 5 y hacia 7), rompiendo la Unicidad.' }
+      ]
+    }
+  };
+  let curEje = 'eje1', ansMap = {};
+
+  function renderEje() {
+    const stage = document.getElementById('ejes-stage');
+    if (!stage) return;
+    const data = EJES[curEje];
+    const done = data.qs.filter((_, i) => ansMap[curEje + '_' + i] !== undefined).length;
+    const okCnt = data.qs.filter((q, i) => ansMap[curEje + '_' + i] === q.ans).length;
+    stage.innerHTML = `
+      <div class="card">
+        <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:8px;">
+          <h2 style="margin:0;">${data.title}</h2>
+          <div style="display:flex;gap:8px;flex-wrap:wrap;">
+            <button type="button" class="btn ok sm" onclick="printWorksheet('${curEje}')">🖨️ Imprimir Mini-Eval (A4)</button>
+            <button type="button" class="btn sec sm" onclick="previewWorksheet('${curEje}')">👁️ Ver Hoja A4</button>
+            <button type="button" class="btn sec sm" onclick="printWorksheet('reglas')">📜 Imprimir Reglas (A4)</button>
+          </div>
+        </div>
+        <div class="callout ok" style="margin:0 0 12px;">
+          <strong>📘 Explicación rápida del eje:</strong>
+          <ul style="margin:6px 0 0;padding-left:18px;">${data.explain.map(li => `<li>${li}</li>`).join('')}</ul>
+        </div>
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;flex-wrap:wrap;gap:8px;">
+          <strong>📝 Mini-Evaluación Interactiva (${done} / ${data.qs.length} respondidas · Aciertos: ${okCnt})</strong>
+          <button type="button" class="btn sec sm" id="btn-eje-reset">↻ Reiniciar</button>
+        </div>
+        ${done === data.qs.length ? `<div class="callout ${okCnt >= 4 ? 'ok' : 'urgent'}" style="margin:0 0 12px;">🏁 <strong>Resultado ${data.title}:</strong> ${okCnt} / ${data.qs.length} correctas · Nota estimada: <strong>${((okCnt / data.qs.length) * 10).toFixed(1)} / 10</strong>.</div>` : ''}
+        ${data.qs.map((q, qi) => {
+          const picked = ansMap[curEje + '_' + qi];
+          return `<div class="cero-box" style="margin-bottom:10px;">
+            <div style="font-weight:700;margin-bottom:8px;">${qi + 1}. ${q.q}</div>
+            <div style="display:flex;flex-direction:column;gap:6px;">
+              ${q.opts.map((opt, oi) => `<button type="button" class="btn sm ${picked === undefined ? 'sec' : (oi === q.ans ? 'ok' : (oi === picked ? 'warn' : 'sec'))}" style="justify-content:flex-start;text-align:left;" data-eqi="${qi}" data-eoi="${oi}" ${picked !== undefined ? 'disabled' : ''}>${String.fromCharCode(65 + oi)}) ${opt}</button>`).join('')}
+            </div>
+            ${picked !== undefined ? `<div style="margin-top:8px;font-size:0.84rem;font-weight:700;color:${picked === q.ans ? '#34d399' : '#fca5a5'};">${picked === q.ans ? '✅ ¡Correcto!' : '❌ Revisar:'} ${q.exp}</div>` : ''}
+          </div>`;
+        }).join('')}
+      </div>`;
+    stage.querySelectorAll('[data-eqi]').forEach(b => b.addEventListener('click', () => {
+      const qi = Number(b.getAttribute('data-eqi')), oi = Number(b.getAttribute('data-eoi'));
+      ansMap[curEje + '_' + qi] = oi;
+      addStreak(oi === data.qs[qi].ans);
+      renderEje();
+    }));
+    document.getElementById('btn-eje-reset')?.addEventListener('click', () => {
+      data.qs.forEach((_, i) => delete ansMap[curEje + '_' + i]);
+      renderEje();
+    });
+  }
+
+  document.querySelectorAll('[data-ejesel]').forEach(b => b.addEventListener('click', () => {
+    curEje = b.getAttribute('data-ejesel');
+    document.querySelectorAll('[data-ejesel]').forEach(x => x.classList.toggle('sec', x !== b));
+    renderEje();
+  }));
+  renderEje();
+}
+
 // ==================== INIT ====================
+initEjesModule();
 initCeroModule();
 initMatMemoModule();
 initMatOralModule();
