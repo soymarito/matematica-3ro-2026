@@ -786,6 +786,28 @@
       </div>
     </div>
 
+    <!-- GIMNASIO DE REGLAS Y DUDAS CLAVE -->
+    <div class="card" id="gimnasioReglasCard" style="border-color: rgba(52,211,153,.55);">
+      <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; margin-bottom:10px;">
+        <h2 style="margin:0;">🏋️ Gimnasio de Reglas + Fracciones y Raíces <span class="pill ok">Práctica Express</span></h2>
+        <button type="button" class="btn ok sm" onclick="openPrintPreview('gimnasio')">🖨️ Imprimir Gimnasio (Serie A + B) A4</button>
+      </div>
+      <div class="grid-2" style="margin-bottom:12px;">
+        <div class="callout info" style="margin:0;">
+          <strong>🍕 ¿Cómo convertir una fracción a otro denominador? (Ej: 3/4 − 1/2)</strong><br>
+          Usá la <strong>Amplificación</strong>: multiplicás <strong>arriba y abajo por el MISMO número</strong>.<br>
+          • Querés pasar <code>1/2</code> a denominador <code>4</code> → multiplicás por <code>2</code>: <code>(1·2)/(2·2) = 2/4</code> ⇒ <code>3/4 − 2/4 = 1/4</code>.<br>
+          • Si ninguno es múltiplo del otro (<code>1/3 + 1/5</code>): denominador <code>15</code>, y hacés <em>"divido por el de abajo y multiplico por el de arriba"</em>: <code>(5 + 3)/15 = 8/15</code>.
+        </div>
+        <div class="callout warn" style="margin:0;">
+          <strong>√ ¿Por qué √(−9) NO tiene solución real y ³√(−27) SÍ?</strong><br>
+          • <code>√(−9)</code> busca un número que multiplicado por sí mismo 2 veces dé <code>−9</code>. Pero <code>(+3)² = +9</code> y <code>(−3)² = (−3)·(−3) = +9</code> (exponente <strong>par</strong> siempre da positivo). ¡Ningún real da <code>−9</code>!<br>
+          • En raíz cúbica (índice <strong>impar</strong>) sí existe: <code>(−3)·(−3)·(−3) = −27</code> ⇒ <code>³√(−27) = −3</code>.
+        </div>
+      </div>
+      <div id="gimnasioStage"></div>
+    </div>
+
     <!-- PASO 1: Q Y PROPIEDADES -->
     <div class="card">
       <h2>Paso 1 · Operaciones Combinadas en Q y Propiedades <span class="pill urgent">Eje 1</span></h2>
@@ -2506,6 +2528,41 @@ const PRINT_LEVELS = {
       ['3.1', 'a) x=7 · b) x=13 · c) x=5 · d) x=12']
     ]
   },
+  gimnasio: {
+    title: 'GIMNASIO DE REGLAS (SERIE A + B) · FRACCIONES Y RAÍCES',
+    sub: 'Signos, Potencias, Raíces, Distributiva y Fracciones Equivalentes',
+    modelHTML: '<b>🍕 Convertir fracción a otro denominador (Amplificación):</b> Multiplicá <b>arriba y abajo por el MISMO número</b>. Ej: <code>1/2 → (1·2)/(2·2) = 2/4</code> ⇒ <code>3/4 − 2/4 = 1/4</code>.<br><b>√ Raíz de negativo:</b> <code>√(−9)</code> NO tiene solución real porque <code>(+3)²=+9</code> y <code>(−3)²=+9</code>. En índice impar sí: <code>³√(−27)=−3</code>.',
+    blocks: [
+      {
+        sec: 'Serie A · 12 Reglas Base',
+        items: [
+          { code: 'A1)', txt: '<span class="math">(−3)·(−5) =</span> ____ &nbsp;|&nbsp; <span class="math">−4 − 6 =</span> ____ &nbsp;|&nbsp; <span class="math">(−2)⁴ =</span> ____ &nbsp;|&nbsp; <span class="math">−2⁴ =</span> ____', lines: 1 },
+          { code: 'A2)', txt: '<span class="math">(−9)⁰ =</span> ____ &nbsp;|&nbsp; <span class="math">(2/3)⁻² =</span> ____ &nbsp;|&nbsp; <span class="math">(−5)⁴·(−5)²:(−5)⁵ =</span> ____', lines: 1 },
+          { code: 'A3)', txt: '<span class="math">√(−9) =</span> __________ &nbsp;|&nbsp; <span class="math">³√(−27) =</span> ____ &nbsp;|&nbsp; <span class="math">√(9+16) =</span> ____', lines: 1 },
+          { code: 'A4)', txt: '<span class="math">−2·(x − 5) =</span> __________ &nbsp;|&nbsp; Convertí <span class="math">1/2</span> a cuartos y restá <span class="math">3/4 − 1/2 =</span> ____', lines: 2 }
+        ]
+      },
+      {
+        sec: 'Serie B · 12 Nuevos Desafíos',
+        items: [
+          { code: 'B1)', txt: '<span class="math">(−24):(−6) =</span> ____ &nbsp;|&nbsp; <span class="math">−15 + 9 =</span> ____ &nbsp;|&nbsp; <span class="math">(−3)³ =</span> ____ &nbsp;|&nbsp; <span class="math">−3² =</span> ____', lines: 1 },
+          { code: 'B2)', txt: '<span class="math">(2³)² =</span> ____ &nbsp;|&nbsp; <span class="math">(3/5)⁻² =</span> ____ &nbsp;|&nbsp; <span class="math">(−2)⁵·(−2)²:(−2)⁴ =</span> ____', lines: 1 },
+          { code: 'B3)', txt: '<span class="math">√(−16) =</span> __________ &nbsp;|&nbsp; <span class="math">√(100−36) =</span> ____ &nbsp;|&nbsp; <span class="math">(15x + 10) : 5 =</span> __________ ', lines: 1 },
+          { code: 'B4)', txt: 'Convertí <span class="math">2/3</span> a novenos y calculá <span class="math">7/9 − 2/3 =</span> ____ &nbsp;|&nbsp; <span class="math">1/4 + 1/3 =</span> ____', lines: 2 }
+        ]
+      }
+    ],
+    sols: [
+      ['A1', '+15 | −10 | +16 | −16'],
+      ['A2', '1 | 9/4 | (−5)¹ = −5'],
+      ['A3', 'No tiene sol. real | −3 | √25 = 5'],
+      ['A4', '−2x + 10 | 1/2 = 2/4 ⇒ 3/4 − 2/4 = 1/4'],
+      ['B1', '+4 | −6 | −27 | −9'],
+      ['B2', '2⁶ | 25/9 | (−2)³ = −8'],
+      ['B3', 'No tiene sol. real | √64 = 8 | 3x + 2'],
+      ['B4', '2/3 = 6/9 ⇒ 7/9 − 6/9 = 1/9 | (3+4)/12 = 7/12']
+    ]
+  },
   eje1: {
     title: 'MINI-EVALUACIÓN · EJE 1: ESTADÍSTICA Y PROBABILIDAD',
     sub: 'Población, Muestra, Variables, Tabla de Frecuencias, Gráficos y Media / Mediana / Moda',
@@ -3430,9 +3487,84 @@ function initEjesModule() {
   renderEje();
 }
 
+// ==================== GIMNASIO DE REGLAS (SERIE A y B) ====================
+function initGimnasioReglas() {
+  const stage = document.getElementById('gimnasioStage');
+  if (!stage) return;
+  const SERIES = {
+    A: [
+      { q: '(−3) · (−5) =', opts: ['+15', '−15', '−8'], ans: 0, exp: 'Signos iguales multiplicando: (−)·(−) = +.' },
+      { q: '−4 − 6 =', opts: ['+10', '−10', '−2'], ans: 1, exp: 'Suma/resta (sin "·"): debo 4 y debo 6 ⇒ debo 10 (−10).' },
+      { q: '(−2)⁴ =', opts: ['−16', '+16', '−8'], ans: 1, exp: 'Base negativa con paréntesis y exponente PAR ⇒ resultado positivo (+16).' },
+      { q: '−2⁴ =', opts: ['+16', '−16', '−8'], ans: 1, exp: 'Sin paréntesis, el signo − queda afuera: −(2·2·2·2) = −16.' },
+      { q: '(−9)⁰ =', opts: ['0', '−1', '1'], ans: 2, exp: 'Todo número distinto de 0 elevado a la 0 da 1.' },
+      { q: '(2/3)⁻² =', opts: ['−4/9', '9/4', '4/9'], ans: 1, exp: 'Exponente negativo da vuelta la fracción: (3/2)² = 9/4.' },
+      { q: '(−5)⁴ · (−5)² : (−5)⁵ =', opts: ['−5', '+25', '+5'], ans: 0, exp: 'Misma base: (−5)^(4+2−5) = (−5)¹ = −5.' },
+      { q: '√(−9) =', opts: ['−3', '+3', 'No tiene solución real'], ans: 2, exp: 'Índice par con negativo adentro no tiene solución real porque (+3)²=+9 y (−3)²=+9.' },
+      { q: '³√(−27) =', opts: ['No existe', '−3', '+3'], ans: 1, exp: 'Índice impar sí conserva el signo: (−3)³ = −27.' },
+      { q: '√(9 + 16) =', opts: ['7', '5', '25'], ans: 1, exp: '¡La raíz NO se distribuye en suma! Primero 9+16=25 ⇒ √25 = 5.' },
+      { q: '−2 · (x − 5) =', opts: ['−2x − 10', '−2x + 10', '2x − 10'], ans: 1, exp: 'Distributiva con signos: (−2)·x = −2x y (−2)·(−5) = +10.' },
+      { q: 'Convertí 1/2 a cuartos y calculá 3/4 − 1/2 =', opts: ['2/2 = 1', '1/4', '2/4'], ans: 1, exp: 'Amplificamos 1/2 multiplicando por 2 arriba y abajo ⇒ 2/4. Luego 3/4 − 2/4 = 1/4.' }
+    ],
+    B: [
+      { q: '(−24) : (−6) =', opts: ['−4', '+4', '−18'], ans: 1, exp: 'Signos iguales dividiendo: (−):(−) = +4.' },
+      { q: '−15 + 9 =', opts: ['−6', '+6', '−24'], ans: 0, exp: 'Distinto signo en suma/resta: 15−9=6 y gana el signo del mayor (−6).' },
+      { q: '(−3)³ =', opts: ['+27', '−27', '−9'], ans: 1, exp: 'Base negativa con paréntesis y exponente IMPAR ⇒ negativo (−27).' },
+      { q: '−3² =', opts: ['+9', '−9', '−6'], ans: 1, exp: 'Sin paréntesis, el − queda afuera: −(3·3) = −9.' },
+      { q: '(2³)² =', opts: ['2⁵', '2⁶', '2⁹'], ans: 1, exp: 'Potencia de potencia: se multiplican los exponentes (3·2 = 6 ⇒ 2⁶).' },
+      { q: '(3/5)⁻² =', opts: ['25/9', '−9/25', '9/25'], ans: 0, exp: 'Da vuelta la fracción y eleva al cuadrado: (5/3)² = 25/9.' },
+      { q: '(−2)⁵ · (−2)² : (−2)⁴ =', opts: ['+8', '−8', '−16'], ans: 1, exp: 'Misma base: (−2)^(5+2−4) = (−2)³ = −8.' },
+      { q: '√(−16) =', opts: ['−4', '+4', 'No tiene solución real'], ans: 2, exp: 'Índice par de negativo no tiene solución real.' },
+      { q: '√(100 − 36) =', opts: ['4', '8', '64'], ans: 1, exp: 'Primero la resta adentro: 100−36=64 ⇒ √64 = 8.' },
+      { q: '(15x + 10) : 5 =', opts: ['3x + 2', '3x + 10', '15x + 2'], ans: 0, exp: 'Divisor a la derecha sí se distribuye: 15x:5 + 10:5 = 3x + 2.' },
+      { q: 'Convertí 2/3 a novenos y calculá 7/9 − 2/3 =', opts: ['5/6', '1/9', '5/9'], ans: 1, exp: 'Multiplicamos 2/3 por 3 arriba y abajo ⇒ 6/9. Luego 7/9 − 6/9 = 1/9.' },
+      { q: '1/4 + 1/3 =', opts: ['2/7', '7/12', '1/12'], ans: 1, exp: 'Denominador 12: (12:4·1 + 12:3·1)/12 = (3 + 4)/12 = 7/12.' }
+    ]
+  };
+  let cur = 'A';
+  const ans = {};
+  function render() {
+    const list = SERIES[cur];
+    const done = list.filter((_, i) => ans[cur + '_' + i] !== undefined).length;
+    const ok = list.filter((q, i) => ans[cur + '_' + i] === q.ans).length;
+    stage.innerHTML = `
+      <div style="display:flex; gap:8px; flex-wrap:wrap; align-items:center; margin-bottom:10px;">
+        <button type="button" class="btn sm ${cur === 'A' ? '' : 'sec'}" data-gser="A">Serie A (12 reglas)</button>
+        <button type="button" class="btn sm ${cur === 'B' ? '' : 'sec'}" data-gser="B">Serie B (12 nuevas)</button>
+        <button type="button" class="btn sec sm" id="btn-gim-reset">↻ Reiniciar Serie ${cur}</button>
+        <span class="pill ok">Aciertos: ${ok} / ${list.length} (${done} respondidas)</span>
+      </div>
+      <div class="grid-2">
+        ${list.map((item, idx) => {
+          const picked = ans[cur + '_' + idx];
+          return `<div class="cero-box" style="padding:10px;">
+            <div style="font-weight:700; margin-bottom:6px;">${idx + 1}) <span class="math">${item.q}</span></div>
+            <div style="display:flex; gap:6px; flex-wrap:wrap;">
+              ${item.opts.map((o, oi) => `<button type="button" class="btn sm ${picked === undefined ? 'sec' : (oi === item.ans ? 'ok' : (oi === picked ? 'warn' : 'sec'))}" data-gi="${idx}" data-go="${oi}" ${picked !== undefined ? 'disabled' : ''}>${o}</button>`).join('')}
+            </div>
+            ${picked !== undefined ? `<div style="margin-top:6px; font-size:0.82rem; color:${picked === item.ans ? '#34d399' : '#fca5a5'};">${picked === item.ans ? '✅' : '❌'} ${item.exp}</div>` : ''}
+          </div>`;
+        }).join('')}
+      </div>`;
+    stage.querySelectorAll('[data-gser]').forEach(b => b.addEventListener('click', () => { cur = b.getAttribute('data-gser'); render(); }));
+    stage.querySelectorAll('[data-gi]').forEach(b => b.addEventListener('click', () => {
+      const idx = Number(b.getAttribute('data-gi')), oi = Number(b.getAttribute('data-go'));
+      ans[cur + '_' + idx] = oi;
+      addStreak(oi === SERIES[cur][idx].ans);
+      render();
+    }));
+    document.getElementById('btn-gim-reset')?.addEventListener('click', () => {
+      list.forEach((_, i) => delete ans[cur + '_' + i]);
+      render();
+    });
+  }
+  render();
+}
+
 // ==================== INIT ====================
 initEjesModule();
 initCeroModule();
+initGimnasioReglas();
 initMatMemoModule();
 initMatOralModule();
 renderQTab();
