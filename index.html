@@ -3519,6 +3519,18 @@ function initGimnasioReglas() {
       { q: '(15x + 10) : 5 =', opts: ['3x + 2', '3x + 10', '15x + 2'], ans: 0, exp: 'Divisor a la derecha sí se distribuye: 15x:5 + 10:5 = 3x + 2.' },
       { q: 'Convertí 2/3 a novenos y calculá 7/9 − 2/3 =', opts: ['5/6', '1/9', '5/9'], ans: 1, exp: 'Multiplicamos 2/3 por 3 arriba y abajo ⇒ 6/9. Luego 7/9 − 6/9 = 1/9.' },
       { q: '1/4 + 1/3 =', opts: ['2/7', '7/12', '1/12'], ans: 1, exp: 'Denominador 12: (12:4·1 + 12:3·1)/12 = (3 + 4)/12 = 7/12.' }
+    ],
+    REGLAS: [
+      { q: '¿Dónde se aplica la regla "+ por − = −" y "− por − = +"?', opts: ['En sumas y restas', 'Solo al multiplicar, dividir y sacar paréntesis', 'En cualquier cuenta'], ans: 1, exp: 'En suma/resta se suman si tienen igual signo o se restan si son distintos.' },
+      { q: 'Si una base negativa CON paréntesis se eleva a un exponente PAR, da:', opts: ['Siempre positivo (+)', 'Siempre negativo (−)', 'Cero'], ans: 0, exp: 'Ejemplo: (−2)⁴ = +16. Si no tiene paréntesis (−2⁴), el − queda afuera y da −16.' },
+      { q: '¿Cuánto vale −5⁰ (sin paréntesis) vs. (−5)⁰ (con paréntesis)?', opts: ['Ambos dan +1', '−5⁰ = −1 y (−5)⁰ = +1', 'Ambos dan 0'], ans: 1, exp: 'Sin paréntesis el ⁰ agarra solo al 5; con paréntesis agarra todo y da +1.' },
+      { q: 'Al multiplicar potencias de la MISMA base (aᵐ · aⁿ), los exponentes se:', opts: ['Multiplican', 'Suman', 'Restan'], ans: 1, exp: 'Multiplicación → suman (aᵐ⁺ⁿ); División → restan (aᵐ⁻ⁿ); Potencia de potencia → multiplican (aᵐ·ⁿ).' },
+      { q: '¿Qué hace un exponente NEGATIVO sobre una fracción, como (2/3)⁻²?', opts: ['Vuelve negativo al resultado', 'Da vuelta la fracción → (3/2)²', 'Multiplica por −2'], ans: 1, exp: 'El signo menos en el exponente invierte numerador y denominador.' },
+      { q: '¿Por qué √(−9) NO tiene solución real, pero ³√(−27) SÍ?', opts: ['Porque índice par siempre da + al elevarse', 'Porque 3 no es divisible por 9', 'Ninguna tiene solución'], ans: 0, exp: 'Tanto (+3)² como (−3)² dan +9; en cambio (−3)³ = −27 sí existe.' },
+      { q: '¿Se puede distribuir una raíz cuando adentro hay suma o resta, ej. √(25 − 9)?', opts: ['Sí: 5 − 3 = 2', 'NO, primero se resuelve adentro: √16 = 4', 'Solo si es resta'], ans: 1, exp: 'Las raíces y potencias SOLO se distribuyen en multiplicación (·) y división (:).' },
+      { q: '¿Cuándo vale aplicar distributiva en una división con paréntesis?', opts: ['Cuando el divisor está a la DERECHA: (a+b):c', 'Cuando está a la izquierda: c:(a+b)', 'Nunca'], ans: 0, exp: '(12x − 8) : 4 = 3x − 2 sí vale. Si está a la izquierda 12:(4+2), primero el paréntesis.' },
+      { q: '¿Cómo convertís 1/2 a cuartos sin cambiar su valor?', opts: ['Sumando 2 abajo', 'Multiplicando arriba y abajo por el MISMO número (×2 ⇒ 2/4)', 'Dividiendo por 2'], ans: 1, exp: 'Amplificación: multiplicar numerador y denominador por el mismo número.' },
+      { q: 'En una relación de A hacia B, ¿cuándo falla la UNICIDAD?', opts: ['Cuando un número de A queda sin flecha', 'Cuando de un número de A salen DOS flechas distintas', 'Cuando sobran números en B'], ans: 1, exp: 'Existencia = todos en A salen; Unicidad = cada uno de A sale UNA sola vez.' }
     ]
   };
   let cur = 'A';
@@ -3531,6 +3543,7 @@ function initGimnasioReglas() {
       <div style="display:flex; gap:8px; flex-wrap:wrap; align-items:center; margin-bottom:10px;">
         <button type="button" class="btn sm ${cur === 'A' ? '' : 'sec'}" data-gser="A">Serie A (12 reglas)</button>
         <button type="button" class="btn sm ${cur === 'B' ? '' : 'sec'}" data-gser="B">Serie B (12 nuevas)</button>
+        <button type="button" class="btn sm ${cur === 'REGLAS' ? '' : 'sec'}" data-gser="REGLAS">📜 Multiple Choice de Reglas (10)</button>
         <button type="button" class="btn sec sm" id="btn-gim-reset">↻ Reiniciar Serie ${cur}</button>
         <span class="pill ok">Aciertos: ${ok} / ${list.length} (${done} respondidas)</span>
       </div>
